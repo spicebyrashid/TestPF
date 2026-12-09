@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Programming Fundamentals Test - Legend College</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --primary-hover: #4338ca;
+            --bg-color: #f3f4f6;
+            --card-bg: #ffffff;
+            --text-main: #1f2937;
+            --text-muted: #6b7280;
+            --correct: #10b981;
+            --wrong: #ef4444;
+            --border: #e5e7eb;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #e0e7ff 0%, #f3f4f6 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: var(--text-main);
+        }
+
+        .test-container {
+            background: var(--card-bg);
+            width: 100%;
+            max-width: 800px;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            overflow: hidden;
+            animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Header Section */
+        .header {
+            background: linear-gradient(to right, var(--primary), #818cf8);
+            color: white;
+            padding: 25px 30px;
+            position: relative;
+        }
+
+        .header h1 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            text-align: center;
+            letter-spacing: 1px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            font-size: 0.9rem;
+            background: rgba(255, 255, 255, 0.15);
+            padding: 15px;
+            border-radius: 10px;
+            backdrop-filter: blur(5px);
+        }
+
+        .info-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .info-item span.label {
+            font-size: 0.75rem;
+            color: #e0e7ff;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .info-item span.value {
+            font-weight: 500;
+        }
+
+        .timer-box {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            background: white;
+            color: var(--primary);
+            padding: 8px 15px;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .timer-box.warning {
+            color: var(--wrong);
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            height: 6px;
+            background: #e5e7eb;
+            width: 100%;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: var(--primary);
+            width: 0%;
+            transition: width 0.4s ease;
+        }
+
+        /* Quiz Content */
+        .quiz-content {
+            padding: 30px;
+        }
+
+        .question-counter {
+            font-size: 0.85rem;
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .question-text {
+            font-size: 1.2rem;
+            font-weight: 500;
+            margin-bottom: 25px;
+            line-height: 1.5;
+        }
+
+        .options-container {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option {
+            display: flex;
+            align-items: center;
+            padding: 15px 20px;
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .option:hover {
+            border-color: #a5b4fc;
+            background: #f8fafc;
+            transform: translateY(-2px);
+        }
+
+        .option input[type="radio"] {
+            display: none;
+        }
+
+        .custom-radio {
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--text-muted);
+            border-radius: 50%;
+            margin-right: 15px;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.2s ease;
+            flex-shrink: 0;
+        }
+
+        .custom-radio::after {
+            content: '';
+            width: 10px;
+            height: 10px;
+            background: var(--primary);
+            border-radius: 50%;
+            transform: scale(0);
+            transition: transform 0.2s ease;
+        }
+
+        .option.selected {
+            border-color: var(--primary);
+            background: #eef2ff;
+        }
+
+        .option.selected .custom-radio {
+            border-color: var(--primary);
+        }
+
+        .option.selected .custom-radio::after {
+            transform: scale(1);
+        }
+
+        .option-text {
+            font-size: 1rem;
+            color: var(--text-main);
+        }
+
+        /* Controls */
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 30px;
+            border-top: 1px solid var(--border);
+            background: #fafafa;
+        }
+
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .btn-next {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 4px 10px rgba(79, 70, 229, 0.3);
+        }
+
+        .btn-next:hover {
+            background: var(--primary-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(79, 70, 229, 0.4);
+        }
+
+        .btn-next:disabled {
+            background: #cbd5e1;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        /* Results Section */
+        .results-section {
+            display: none;
+            padding: 40px 30px;
+            text-align: center;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .score-circle {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: conic-gradient(var(--primary) var(--score), #e5e7eb 0);
+            margin: 0 auto 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .score-circle::before {
+            content: '';
+            position: absolute;
+            width: 130px;
+            height: 130px;
+            background: white;
+            border-radius: 50%;
+        }
+
+        .score-text {
+            position: relative;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .result-message {
+            font-size: 1.2rem;
+            font-weight: 500;
+            margin-bottom: 10px;
+        }
+
+        .result-details {
+            color: var(--text-muted);
+            margin-bottom: 30px;
+        }
+
+        .btn-restart {
+            background: var(--primary);
+            color: white;
+            width: 100%;
+            max-width: 200px;
+            margin: 0 auto;
+        }
+
+        .btn-restart:hover {
+            background: var(--primary-hover);
+        }
+
+        @media (max-width: 600px) {
+            .header {
+                padding: 20px;
+            }
+            .timer-box {
+                position: relative;
+                top: 0;
+                right: 0;
+                margin: 10px auto 0;
+                justify-content: center;
+                width: max-content;
+            }
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+            .quiz-content {
+                padding: 20px;
+            }
+            .controls {
+                padding: 15px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="test-container">
+        <!-- Header -->
+        <div class="header">
+            <h1>Legend College Muzaffargarh</h1>
+            <div class="info-grid">
+                <div class="info-item">
+                    <span class="label">Student Name</span>
+                    <span class="value">Areesha</span>
+                </div>
+                <div class="info-item">
+                    <span class="label">Subject</span>
+                    <span class="value">Programming Fundamentals</span>
+                </div>
+                <div class="info-item">
+                    <span class="label">Teacher</span>
+                    <span class="value">Muhammad Shahbaz</span>
+                </div>
+                <div class="info-item">
+                    <span class="label">Total Questions</span>
+                    <span class="value">20 MCQs</span>
+                </div>
+            </div>
+            <div class="timer-box" id="timerDisplay">
+                ⏱ <span id="time">20:00</span>
+            </div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="progress-container">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+
+        <!-- Quiz Body -->
+        <div class="quiz-content" id="quizContent">
+            <div class="question-counter" id="questionCounter">Question 1 of 20</div>
+            <div class="question-text" id="questionText">Loading question...</div>
+            <div class="options-container" id="optionsContainer">
+                <!-- Options injected via JS -->
+            </div>
+        </div>
+
+        <!-- Controls -->
+        <div class="controls" id="controls">
+            <div></div> <!-- Spacer -->
+            <button class="btn btn-next" id="nextBtn" onclick="nextQuestion()" disabled>Next Question</button>
+        </div>
+
+        <!-- Results Section -->
+        <div class="results-section" id="resultsSection">
+            <div class="score-circle" id="scoreCircle">
+                <span class="score-text" id="scoreText">0/20</span>
+            </div>
+            <h2 class="result-message" id="resultMessage">Test Completed!</h2>
+            <p class="result-details" id="resultDetails">You scored 0 out of 20.</p>
+            <button class="btn btn-restart" onclick="location.reload()">Take Test Again</button>
+        </div>
+    </div>
+
+    <script>
+        // Questions Array (Selected 20 MCQs from the provided images)
+        const questions = [
+            {
+                question: "Which software translates the whole high-level program into machine code at once?",
+                options: ["Editor", "Compiler", "Interpreter", "Loader"],
+                answer: 1
+            },
+            {
+                question: "The output produced by a compiler is called:",
+                options: ["Source code", "Object code", "Flowchart", "Pseudocode"],
+                answer: 1
+            },
+            {
+                question: "The program written by the programmer is called:",
+                options: ["Source code", "Machine code", "Executable code", "Object code"],
+                answer: 0
+            },
+            {
+                question: "Which translator converts assembly language into machine code?",
+                options: ["Linker", "Interpreter", "Assembler", "Compiler"],
+                answer: 2
+            },
+            {
+                question: "Which program combines object files and libraries into one executable file?",
+                options: ["Linker", "Editor", "Compiler", "Debugger"],
+                answer: 0
+            },
+            {
+                question: "The program that loads an executable file into RAM is the:",
+                options: ["Compiler", "Linker", "Loader", "Assembler"],
+                answer: 2
+            },
+            {
+                question: "The first phase of a compiler is:",
+                options: ["Code generation", "Lexical analysis", "Syntax analysis", "Optimization"],
+                answer: 1
+            },
+            {
+                question: "Grouping characters into tokens is done in:",
+                options: ["Code optimization", "Lexical analysis", "Semantic analysis", "Linking"],
+                answer: 1
+            },
+            {
+                question: "Checking grammar rules and building a parse tree is called:",
+                options: ["Syntax analysis", "Lexical analysis", "Loading", "Code generation"],
+                answer: 0
+            },
+            {
+                question: "Checking type mismatch and undeclared variables is part of:",
+                options: ["Linking", "Loading", "Lexical analysis", "Semantic analysis"],
+                answer: 3
+            },
+            {
+                question: "A set of instructions given to a computer to perform a task is called a:",
+                options: ["Port", "Protocol", "Package", "Program"],
+                answer: 3
+            },
+            {
+                question: "The person who writes computer programs is called a:",
+                options: ["Operator", "Programmer", "Technician", "Analyst"],
+                answer: 1
+            },
+            {
+                question: "Which of the following is a step-by-step solution to a problem?",
+                options: ["Algorithm", "Loader", "Syntax", "Compiler"],
+                answer: 0
+            },
+            {
+                question: "Which language is directly understood by the computer without translation?",
+                options: ["Python", "Assembly language", "Machine language", "Java"],
+                answer: 2
+            },
+            {
+                question: "Machine language consists of:",
+                options: ["Mnemonics", "English words", "Binary digits 0 and 1", "Only symbols"],
+                answer: 2
+            },
+            {
+                question: "Which of the following is a high-level language?",
+                options: ["Python", "Object code", "Binary", "Machine code"],
+                answer: 0
+            },
+            {
+                question: "A graphical representation of an algorithm is called:",
+                options: ["Compiler", "Flowchart", "Pseudocode", "Syntax"],
+                answer: 1
+            },
+            {
+                question: "In a flowchart, the diamond symbol represents:",
+                options: ["Decision", "Process", "Input", "Start"],
+                answer: 0
+            },
+            {
+                question: "An error in the grammar rules of a language is a:",
+                options: ["Syntax error", "Runtime error", "Human error", "Logical error"],
+                answer: 0
+            },
+            {
+                question: "The process of finding and removing errors is called:",
+                options: ["Debugging", "Coding", "Compiling", "Linking"],
+                answer: 0
+            }
+        ];
+
+        let currentQuestionIndex = 0;
+        let selectedOption = null;
+        let score = 0;
+        let timeLeft = 20 * 60; // 20 minutes in seconds
+        let timerInterval;
+
+        // DOM Elements
+        const questionCounter = document.getElementById('questionCounter');
+        const questionText = document.getElementById('questionText');
+        const optionsContainer = document.getElementById('optionsContainer');
+        const nextBtn = document.getElementById('nextBtn');
+        const progressBar = document.getElementById('progressBar');
+        const timeDisplay = document.getElementById('time');
+        const timerBox = document.getElementById('timerDisplay');
+        const quizContent = document.getElementById('quizContent');
+        const controls = document.getElementById('controls');
+        const resultsSection = document.getElementById('resultsSection');
+
+        // Initialize Quiz
+        function initQuiz() {
+            loadQuestion();
+            startTimer();
+        }
+
+        // Load Question
+        function loadQuestion() {
+            // Reset selection
+            selectedOption = null;
+            nextBtn.disabled = true;
+            
+            // Update UI
+            const q = questions[currentQuestionIndex];
+            questionCounter.textContent = `Question ${currentQuestionIndex + 1} of ${questions.length}`;
+            questionText.textContent = q.question;
+            
+            // Update Progress Bar
+            const progress = ((currentQuestionIndex) / questions.length) * 100;
+            progressBar.style.width = `${progress}%`;
+
+            // Render Options
+            optionsContainer.innerHTML = '';
+            q.options.forEach((option, index) => {
+                const optionDiv = document.createElement('div');
+                optionDiv.className = 'option';
+                optionDiv.onclick = () => selectOption(index, optionDiv);
+                
+                optionDiv.innerHTML = `
+                    <input type="radio" name="option" value="${index}">
+                    <div class="custom-radio"></div>
+                    <span class="option-text">${option}</span>
+                `;
+                optionsContainer.appendChild(optionDiv);
+            });
+        }
+
+        // Select Option
+        function selectOption(index, element) {
+            // Remove selected class from all
+            const allOptions = document.querySelectorAll('.option');
+            allOptions.forEach(opt => opt.classList.remove('selected'));
+            
+            // Add selected class to clicked
+            element.classList.add('selected');
+            element.querySelector('input').checked = true;
+            
+            selectedOption = index;
+            nextBtn.disabled = false;
+        }
+
+        // Next Question
+        function nextQuestion() {
+            if (selectedOption === null) return;
+
+            // Check Answer
+            if (selectedOption === questions[currentQuestionIndex].answer) {
+                score++;
+            }
+
+            currentQuestionIndex++;
+
+            if (currentQuestionIndex < questions.length) {
+                loadQuestion();
+                if(currentQuestionIndex === questions.length - 1) {
+                    nextBtn.textContent = 'Finish Test';
+                }
+            } else {
+                endQuiz();
+            }
+        }
+
+        // Timer
+        function startTimer() {
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                
+                const minutes = Math.floor(timeLeft / 60);
+                const seconds = timeLeft % 60;
+                
+                timeDisplay.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+
+                // Warning when less than 5 minutes (300 seconds)
+                if (timeLeft <= 300) {
+                    timerBox.classList.add('warning');
+                }
+
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    endQuiz();
+                }
+            }, 1000);
+        }
+
+        // End Quiz
+        function endQuiz() {
+            clearInterval(timerInterval);
+            
+            // Hide quiz elements
+            quizContent.style.display = 'none';
+            controls.style.display = 'none';
+            
+            // Show results
+            resultsSection.style.display = 'block';
+            
+            // Calculate percentage for circle
+            const percentage = (score / questions.length) * 100;
+            const scoreCircle = document.getElementById('scoreCircle');
+            
+            // Animate Score
+            document.getElementById('scoreText').textContent = `${score}/${questions.length}`;
+            scoreCircle.style.setProperty('--score', `${percentage}%`);
+            
+            // Set message
+            const msg = document.getElementById('resultMessage');
+            if (percentage >= 80) {
+                msg.textContent = "Outstanding! You are a pro.";
+                msg.style.color = "var(--correct)";
+            } else if (percentage >= 50) {
+                msg.textContent = "Good job! Keep it up.";
+                msg.style.color = "var(--primary)";
+            } else {
+                msg.textContent = "Keep practicing! You'll get there.";
+                msg.style.color = "var(--wrong)";
+            }
+            
+            document.getElementById('resultDetails').textContent = `You scored ${score} out of ${questions.length} in the given time.`;
+        }
+
+        // Start
+        window.onload = initQuiz;
+    </script>
+</body>
+</html>
