@@ -3,377 +3,672 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Computer Networking Quiz - BS IT 3rd Semester</title>
+    <title>Operating System - MCQ Test (DIT Part-I)</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;600&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap');
-
         * {
+            box-sizing: border-box;
             margin: 0;
             padding: 0;
-            box-sizing: border-box;
-            font-family: 'Poppins', sans-serif;
         }
 
         body {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
             min-height: 100vh;
             display: flex;
             justify-content: center;
             align-items: center;
             padding: 20px;
+            color: #333;
         }
 
         .quiz-container {
-            background: #fff;
+            background: #ffffff;
             width: 100%;
-            max-width: 800px;
-            border-radius: 15px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            max-width: 750px;
+            border-radius: 16px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.35);
             overflow: hidden;
-            animation: fadeIn 0.5s ease-in-out;
+            display: flex;
+            flex-direction: column;
         }
 
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(-20px); }
-            to { opacity: 1; transform: translateY(0); }
+        .quiz-header {
+            background: #1e293b;
+            color: #fff;
+            padding: 20px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
         }
 
-        .header {
-            background: #4a148c;
-            color: white;
-            padding: 20px;
-            text-align: center;
-        }
-
-        .header h1 {
-            font-size: 24px;
+        .quiz-header h1 {
+            font-size: 1.25rem;
             font-weight: 600;
         }
 
-        .header p {
-            font-size: 14px;
-            margin-top: 5px;
-            color: #d1c4e9;
+        .badge {
+            background: #f59e0b;
+            color: #0f172a;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+
+        .progress-bar-container {
+            width: 100%;
+            height: 8px;
+            background: #e2e8f0;
         }
 
         .progress-bar {
-            width: 100%;
-            height: 6px;
-            background: #e0e0e0;
-        }
-
-        .progress {
             height: 100%;
-            background: #00e676;
             width: 0%;
+            background: linear-gradient(90deg, #f59e0b, #10b981);
             transition: width 0.3s ease;
         }
 
         .quiz-body {
-            padding: 30px;
+            padding: 30px 25px;
+            flex-grow: 1;
         }
 
-        .question {
-            font-size: 18px;
-            font-weight: 500;
-            margin-bottom: 20px;
-            color: #333;
+        .question-number {
+            font-size: 0.85rem;
+            color: #64748b;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
         }
 
-        .options {
+        .question-en {
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: #0f172a;
+            margin-bottom: 8px;
+            line-height: 1.5;
+        }
+
+        .question-ur {
+            font-family: 'Noto Nastaliq Urdu', serif;
+            font-size: 1.15rem;
+            color: #475569;
+            text-align: right;
+            direction: rtl;
+            margin-bottom: 22px;
+            line-height: 2;
+        }
+
+        .options-list {
             display: flex;
             flex-direction: column;
             gap: 12px;
         }
 
-        .option {
-            background: #f5f5f5;
-            border: 2px solid #e0e0e0;
-            padding: 15px;
-            border-radius: 10px;
-            cursor: pointer;
-            font-size: 16px;
-            transition: all 0.3s ease;
+        .option-btn {
             display: flex;
             align-items: center;
+            width: 100%;
+            text-align: left;
+            padding: 14px 18px;
+            border: 2px solid #e2e8f0;
+            background: #f8fafc;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-family: 'Poppins', sans-serif;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            color: #334155;
         }
 
-        .option:hover:not(.disabled) {
-            background: #e3f2fd;
-            border-color: #2196f3;
-            transform: translateX(5px);
+        .option-btn:hover:not(:disabled) {
+            border-color: #f59e0b;
+            background: #fffbeb;
+            transform: translateY(-1px);
         }
 
-        .option .letter {
+        .option-btn:disabled {
+            cursor: default;
+        }
+
+        .option-letter {
+            width: 30px;
+            height: 30px;
+            background: #cbd5e1;
+            color: #1e293b;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
             font-weight: 600;
-            margin-right: 15px;
-            color: #764ba2;
+            font-size: 0.9rem;
+            margin-right: 14px;
+            flex-shrink: 0;
         }
 
-        /* Correct & Wrong Animations */
-        .option.correct {
-            background: #c8e6c9 !important;
-            border-color: #4caf50 !important;
-            color: #1b5e20;
-            animation: pulse 0.5s ease;
+        .option-btn.correct {
+            border-color: #10b981;
+            background: #d1fae5;
+            color: #065f46;
         }
 
-        .option.wrong {
-            background: #ffcdd2 !important;
-            border-color: #f44336 !important;
-            color: #b71c1c;
-            animation: shake 0.5s ease;
+        .option-btn.correct .option-letter {
+            background: #10b981;
+            color: #fff;
         }
 
-        .option.disabled {
-            cursor: not-allowed;
-            opacity: 0.7;
+        .option-btn.wrong {
+            border-color: #ef4444;
+            background: #fee2e2;
+            color: #991b1b;
         }
 
-        @keyframes pulse {
-            0% { transform: scale(1); }
-            50% { transform: scale(1.02); }
-            100% { transform: scale(1); }
+        .option-btn.wrong .option-letter {
+            background: #ef4444;
+            color: #fff;
         }
 
-        @keyframes shake {
-            0%, 100% { transform: translateX(0); }
-            25% { transform: translateX(-5px); }
-            50% { transform: translateX(5px); }
-            75% { transform: translateX(-5px); }
+        .feedback {
+            margin-top: 20px;
+            padding: 12px 16px;
+            border-radius: 8px;
+            font-weight: 500;
+            display: none;
         }
 
-        .footer {
-            padding: 20px 30px;
+        .feedback.correct-fb {
+            display: block;
+            background: #d1fae5;
+            color: #065f46;
+            border-left: 4px solid #10b981;
+        }
+
+        .feedback.wrong-fb {
+            display: block;
+            background: #fee2e2;
+            color: #991b1b;
+            border-left: 4px solid #ef4444;
+        }
+
+        .quiz-footer {
+            padding: 20px 25px;
+            background: #f8fafc;
+            border-top: 1px solid #e2e8f0;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            background: #fafafa;
-            border-top: 1px solid #eee;
         }
 
-        .score-display {
-            font-weight: 600;
-            color: #4a148c;
-            font-size: 16px;
+        .shuffle-note {
+            font-size: 0.8rem;
+            color: #64748b;
         }
 
-        .next-btn {
-            background: #764ba2;
-            color: white;
+        .btn-next {
+            background: #2563eb;
+            color: #fff;
             border: none;
-            padding: 12px 30px;
+            padding: 12px 26px;
             border-radius: 8px;
-            font-size: 16px;
-            font-weight: 500;
+            font-size: 1rem;
+            font-weight: 600;
             cursor: pointer;
-            transition: all 0.3s ease;
+            transition: background 0.2s;
             display: none;
         }
 
-        .next-btn:hover {
-            background: #5e3582;
-            transform: scale(1.05);
+        .btn-next:hover {
+            background: #1d4ed8;
         }
 
+        /* Result Screen */
         .result-screen {
-            text-align: center;
-            padding: 50px;
             display: none;
+            padding: 35px 25px;
+            text-align: center;
         }
 
         .result-screen h2 {
-            font-size: 28px;
-            color: #4a148c;
-            margin-bottom: 20px;
+            font-size: 1.8rem;
+            color: #0f172a;
+            margin-bottom: 10px;
         }
 
-        .result-screen p {
-            font-size: 20px;
-            margin-bottom: 20px;
-            color: #555;
-        }
-        
-        .result-screen .final-score {
-            font-size: 48px;
-            color: #00e676;
-            font-weight: bold;
+        .score-circle {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            background: #eff6ff;
+            border: 6px solid #f59e0b;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            margin: 20px auto;
         }
 
-        .restart-btn {
-            background: #4a148c;
-            color: white;
+        .score-circle span {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #1d4ed8;
+        }
+
+        .score-circle small {
+            font-size: 0.85rem;
+            color: #64748b;
+        }
+
+        .result-msg {
+            font-size: 1.05rem;
+            color: #475569;
+            margin-bottom: 25px;
+        }
+
+        .btn-restart {
+            background: #10b981;
+            color: #fff;
             border: none;
-            padding: 12px 30px;
+            padding: 12px 28px;
             border-radius: 8px;
-            font-size: 16px;
+            font-size: 1rem;
+            font-weight: 600;
             cursor: pointer;
-            margin-top: 20px;
+            transition: background 0.2s;
         }
 
-        .restart-btn:hover {
-            background: #380e6e;
+        .btn-restart:hover {
+            background: #059669;
+        }
+
+        .review-section {
+            margin-top: 30px;
+            text-align: left;
+            max-height: 350px;
+            overflow-y: auto;
+            border-top: 1px solid #e2e8f0;
+            padding-top: 20px;
+        }
+
+        .review-item {
+            padding: 10px 14px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+        }
+
+        .review-item.pass {
+            background: #f0fdf4;
+            border-left: 4px solid #22c55e;
+        }
+
+        .review-item.fail {
+            background: #fef2f2;
+            border-left: 4px solid #ef4444;
+        }
+
+        @media (max-width: 500px) {
+            .quiz-body {
+                padding: 20px 16px;
+            }
+            .question-en {
+                font-size: 1.05rem;
+            }
+            .option-btn {
+                font-size: 0.92rem;
+                padding: 12px 14px;
+            }
+            .shuffle-note {
+                display: none;
+            }
         }
     </style>
 </head>
 <body>
 
-    <div class="quiz-container">
-        <!-- Header -->
-        <div class="header">
-            <h1>Computer Networks Quiz</h1>
-            <p>BS IT 3rd Semester | Week 2 Notes</p>
-        </div>
-        
-        <!-- Progress Bar -->
-        <div class="progress-bar">
-            <div class="progress" id="progressBar"></div>
-        </div>
+<div class="quiz-container">
+    <div class="quiz-header">
+        <h1>Operating System - MCQ Test</h1>
+        <div class="badge" id="questionCounter">Question 1 / 15</div>
+    </div>
+    <div class="progress-bar-container">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
 
-        <!-- Quiz Body -->
-        <div class="quiz-body" id="quizBody">
-            <div class="question" id="questionText">Loading...</div>
-            <div class="options" id="optionsContainer"></div>
+    <!-- Quiz Area -->
+    <div id="quizArea">
+        <div class="quiz-body">
+            <div class="question-number" id="qNumber">Question 1</div>
+            <div class="question-en" id="qTextEn"></div>
+            <div class="question-ur" id="qTextUr"></div>
+            <div class="options-list" id="optionsContainer"></div>
+            <div class="feedback" id="feedbackBox"></div>
         </div>
-
-        <!-- Footer -->
-        <div class="footer" id="quizFooter">
-            <div class="score-display">Score: <span id="scoreValue">0</span></div>
-            <button class="next-btn" id="nextBtn">Next Question</button>
-        </div>
-
-        <!-- Result Screen -->
-        <div class="result-screen" id="resultScreen">
-            <h2>Quiz Completed!</h2>
-            <p>Your Final Score:</p>
-            <div class="final-score" id="finalScore">0 / 30</div>
-            <button class="restart-btn" onclick="location.reload()">Restart Test</button>
+        <div class="quiz-footer">
+            <span class="shuffle-note">🔀 Questions are randomized every attempt</span>
+            <button class="btn-next" id="nextBtn" onclick="nextQuestion()">Next Question &rarr;</button>
         </div>
     </div>
 
-    <script>
-        // Question Bank (Extracted from the provided images)
-        const questions = [
-            { q: "A set of rules that governs data communications is a:", options: ["topology", "protocol", "node", "link"], answer: 1 },
-            { q: "A protocol defines what is communicated, how it is communicated and:", options: ["why it is deleted", "who owns it", "where it is stored", "when it is communicated"], answer: 3 },
-            { q: "How many key elements does a protocol have?", options: ["Four", "Five", "Two", "Three"], answer: 3 },
-            { q: "Which list shows the key elements of a protocol?", options: ["Speed, size, colour", "Syntax, speed, delay", "Syntax, semantics, timing", "Input, output, memory"], answer: 2 },
-            { q: "The structure or format of data is called:", options: ["semantics", "topology", "timing", "syntax"], answer: 3 },
-            { q: "The meaning of each section of bits is called:", options: ["timing", "syntax", "semantics", "bandwidth"], answer: 2 },
-            { q: "When data should be sent and how fast it can be sent is:", options: ["timing", "syntax", "semantics", "format"], answer: 0 },
-            { q: "If a sender sends at 100 Mbps and the receiver handles only 10 Mbps, which element is involved?", options: ["semantics", "syntax", "topology", "timing"], answer: 3 },
-            { q: "First 8 bits = sender address, next 8 = receiver address. This describes:", options: ["a topology", "a standard body", "syntax", "timing"], answer: 2 },
-            { q: "Which protocol is used to transfer web pages?", options: ["HTTP", "DHCP", "FTP only", "SMTP"], answer: 0 },
-            { q: "Which protocol is used to send e-mail?", options: ["HTTP", "FTP", "DNS", "SMTP"], answer: 3 },
-            { q: "Which protocol transfers files?", options: ["SMTP", "FTP", "DNS", "DHCP"], answer: 1 },
-            { q: "DNS converts:", options: ["site names into IP addresses", "files into folders", "bits into volts", "analog to digital"], answer: 0 },
-            { q: "DHCP is used to:", options: ["clean viruses", "transfer files", "assign IP addresses automatically", "send e-mail"], answer: 2 },
-            { q: "IP is mainly responsible for:", options: ["e-mail sending", "addressing and routing of packets", "file encryption", "printing"], answer: 1 },
-            { q: "Standards are important because they provide:", options: ["interoperability", "slower networks", "higher cost", "more noise"], answer: 0 },
-            { q: "Standards guarantee national and international:", options: ["cable shortage", "blackouts", "interoperability", "competition removal"], answer: 2 },
-            { q: "Standards adopted through widespread use but without an official body are:", options: ["de luxe", "de facto", "de novo", "de jure"], answer: 1 },
-            { q: "Standards legislated by an officially recognised body are:", options: ["de jure", "proprietary only", "de facto", "accidental"], answer: 0 },
-            { q: "De facto means:", options: ["by fact", "by name", "by force", "by law"], answer: 0 },
-            { q: "De jure means:", options: ["by fact", "by chance", "by law", "by size"], answer: 2 },
-            { q: "ISO stands for:", options: ["International Organization for Standardization", "International Signal Office", "Internal Standards Operation", "Internet Software Organization"], answer: 0 },
-            { q: "The OSI model was created by:", options: ["ISO", "PTA", "IEEE", "FCC"], answer: 0 },
-            { q: "IEEE 802.3 is the standard for:", options: ["Wi-Fi", "Bluetooth", "USB", "Ethernet"], answer: 3 },
-            { q: "IEEE 802.11 is the standard for:", options: ["Ethernet", "telephone lines", "satellite TV", "wireless LAN (Wi-Fi)"], answer: 3 },
-            { q: "Which organisation is a United Nations agency for telecommunication standards?", options: ["EIA", "IEEE", "ITU-T", "ANSI"], answer: 2 },
-            { q: "Internet standards are published as:", options: ["ZIP files", "RFCs", "PDFs only", "ISBNs"], answer: 1 },
-            { q: "Which body develops Internet standards?", options: ["FCC", "IETF", "EIA", "PTA"], answer: 1 },
-            { q: "The regulatory agency for telecommunication in Pakistan is:", options: ["FCC", "PTA", "ANSI", "ISO"], answer: 1 },
-            { q: "Which of the following is a regulatory agency of the USA?", options: ["IETF", "FCC", "ITU-T", "IEEE"], answer: 1 }
-        ];
+    <!-- Result Area -->
+    <div class="result-screen" id="resultArea">
+        <h2>Test Completed!</h2>
+        <div class="score-circle">
+            <span id="scoreText">0/15</span>
+            <small id="percentText">0%</small>
+        </div>
+        <p class="result-msg" id="resultMessage"></p>
+        <button class="btn-restart" onclick="restartQuiz()">Shuffle & Restart Test 🔀</button>
+        <div class="review-section" id="reviewSection"></div>
+    </div>
+</div>
 
-        let currentQuestionIndex = 0;
-        let score = 0;
-        let canSelect = true;
-        const letters = ['A', 'B', 'C', 'D'];
+<script>
+    const originalQuestions = [
+        {
+            en: "1. What is the main purpose of an Operating System?",
+            ur: "آپریٹنگ سسٹم کا بنیادی مقصد کیا ہے؟",
+            options: [
+                "To design hardware components",
+                "To manage hardware and software resources",
+                "To create websites",
+                "To develop mobile applications"
+            ],
+            answer: 1
+        },
+        {
+            en: "2. Which of the following software loads first when a computer is turned on?",
+            ur: "کمپیوٹر آن ہونے پر سب سے پہلے کون سا سافٹ ویئر لوڈ ہوتا ہے؟",
+            options: [
+                "Application software",
+                "Web browser",
+                "Operating System",
+                "Word processor"
+            ],
+            answer: 2
+        },
+        {
+            en: "3. The operating system acts as a bridge between:",
+            ur: "آپریٹنگ سسٹم کس کے درمیان پل (bridge) کا کام کرتا ہے؟",
+            options: [
+                "Software and internet",
+                "User and computer hardware",
+                "Hardware and electricity",
+                "Printer and keyboard"
+            ],
+            answer: 1
+        },
+        {
+            en: "4. Which of the following is an example of a desktop operating system?",
+            ur: "درج ذیل میں سے کون سا ڈیسک ٹاپ آپریٹنگ سسٹم کی مثال ہے؟",
+            options: [
+                "Android",
+                "iOS",
+                "Windows",
+                "WhatsApp"
+            ],
+            answer: 2
+        },
+        {
+            en: "5. In a Batch Operating System, jobs are processed:",
+            ur: "بیچ آپریٹنگ سسٹم میں کام کیسے ہوتے ہیں؟",
+            options: [
+                "One at a time with user interaction",
+                "In groups without user interaction",
+                "Only during night time",
+                "Only on mobile devices"
+            ],
+            answer: 1
+        },
+        {
+            en: "6. Which operating system allows multiple programs to be loaded into memory at the same time?",
+            ur: "کون سا سسٹم ایک وقت میں کئی پروگرام میموری میں رکھتا ہے؟",
+            options: [
+                "Batch Operating System",
+                "Multiprogramming Operating System",
+                "Real-Time Operating System",
+                "Network Operating System"
+            ],
+            answer: 1
+        },
+        {
+            en: "7. A system that uses multiple processors to execute tasks simultaneously is called:",
+            ur: "ایک سے زیادہ پروسیسر استعمال کرنے والا سسٹم کیا کہلاتا ہے؟",
+            options: [
+                "Multitasking OS",
+                "Multiprocessing OS",
+                "Time Sharing OS",
+                "Network OS"
+            ],
+            answer: 1
+        },
+        {
+            en: "8. Which operating system allows a user to run several programs at the same time?",
+            ur: "کون سا سسٹم ایک وقت میں کئی پروگرام چلانے دیتا ہے؟",
+            options: [
+                "Multitasking Operating System",
+                "Batch Operating System",
+                "Distributed Operating System",
+                "Real-Time Operating System"
+            ],
+            answer: 0
+        },
+        {
+            en: "9. A Network Operating System mainly manages:",
+            ur: "نیٹ ورک آپریٹنگ سسٹم کیا مینج کرتا ہے؟",
+            options: [
+                "Mobile applications",
+                "Standalone computers",
+                "Computers connected through a network",
+                "Video games"
+            ],
+            answer: 2
+        },
+        {
+            en: "10. A Real-Time Operating System is mainly used where:",
+            ur: "ریئل ٹائم آپریٹنگ سسٹم کہاں استعمال ہوتا ہے؟",
+            options: [
+                "Internet speed is high",
+                "Tasks must be completed within strict time limits",
+                "Only one user works on a computer",
+                "Data is stored in the cloud"
+            ],
+            answer: 1
+        },
+        {
+            en: "11. In a Time Sharing Operating System, CPU time is divided into:",
+            ur: "ٹائم شیئرنگ آپریٹنگ سسٹم میں CPU وقت کس میں تقسیم ہوتا ہے؟",
+            options: [
+                "Tasks",
+                "Programs",
+                "Time slices",
+                "Files"
+            ],
+            answer: 2
+        },
+        {
+            en: "12. A Distributed Operating System makes multiple computers appear as:",
+            ur: "ڈسٹری بیوٹڈ آپریٹنگ سسٹم کمپیوٹرز کو کیا بنا کر دکھاتا ہے؟",
+            options: [
+                "Separate systems",
+                "Independent networks",
+                "A single system",
+                "Multiple users"
+            ],
+            answer: 2
+        },
+        {
+            en: "13. Which mobile operating system is developed by Google?",
+            ur: "کون سا موبائل OS گوگل نے بنایا؟",
+            options: [
+                "iOS",
+                "Android",
+                "Windows",
+                "macOS"
+            ],
+            answer: 1
+        },
+        {
+            en: "14. Android is based on which kernel?",
+            ur: "Android کس kernel پر مبنی ہے؟",
+            options: [
+                "Windows kernel",
+                "Apple kernel",
+                "Linux kernel",
+                "Java kernel"
+            ],
+            answer: 2
+        },
+        {
+            en: "15. Applications for iOS devices are downloaded from the:",
+            ur: "iOS ڈیوائسز کی ایپلیکیشنز کہاں سے ڈاؤن لوڈ ہوتی ہیں؟",
+            options: [
+                "Google Play Store",
+                "Apple App Store",
+                "Microsoft Store",
+                "Linux Store"
+            ],
+            answer: 1
+        }
+    ];
 
-        const questionText = document.getElementById('questionText');
+    let questions = [];
+    let currentIndex = 0;
+    let score = 0;
+    let userAnswers = [];
+    const letters = ['A', 'B', 'C', 'D'];
+
+    // Fisher-Yates Shuffle Algorithm to randomize sequence
+    function shuffleArray(array) {
+        const arr = [...array];
+        for (let i = arr.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+        return arr;
+    }
+
+    function startQuiz() {
+        questions = shuffleArray(originalQuestions);
+        currentIndex = 0;
+        score = 0;
+        userAnswers = [];
+        document.getElementById('resultArea').style.display = 'none';
+        document.getElementById('quizArea').style.display = 'block';
+        loadQuestion();
+    }
+
+    function loadQuestion() {
+        const q = questions[currentIndex];
+        document.getElementById('qNumber').innerText = `Question ${currentIndex + 1} of ${questions.length}`;
+        document.getElementById('questionCounter').innerText = `Question ${currentIndex + 1} / ${questions.length}`;
+        document.getElementById('qTextEn').innerText = q.en;
+        document.getElementById('qTextUr').innerText = q.ur;
+
+        const progress = ((currentIndex) / questions.length) * 100;
+        document.getElementById('progressBar').style.width = `${progress}%`;
+
         const optionsContainer = document.getElementById('optionsContainer');
-        const nextBtn = document.getElementById('nextBtn');
-        const scoreValue = document.getElementById('scoreValue');
-        const progressBar = document.getElementById('progressBar');
-        const quizBody = document.getElementById('quizBody');
-        const quizFooter = document.getElementById('quizFooter');
-        const resultScreen = document.getElementById('resultScreen');
-        const finalScore = document.getElementById('finalScore');
+        optionsContainer.innerHTML = '';
 
-        function loadQuestion() {
-            canSelect = true;
-            const currentQ = questions[currentQuestionIndex];
-            
-            // Update progress bar
-            const progressPercent = ((currentQuestionIndex) / questions.length) * 100;
-            progressBar.style.width = `${progressPercent}%`;
+        const feedbackBox = document.getElementById('feedbackBox');
+        feedbackBox.className = 'feedback';
+        feedbackBox.innerText = '';
 
-            // Set question text
-            questionText.textContent = `Q${currentQuestionIndex + 1}: ${currentQ.q}`;
-            
-            // Clear previous options
-            optionsContainer.innerHTML = '';
-            nextBtn.style.display = 'none';
+        document.getElementById('nextBtn').style.display = 'none';
 
-            // Generate options
-            currentQ.options.forEach((option, index) => {
-                const optionDiv = document.createElement('div');
-                optionDiv.classList.add('option');
-                optionDiv.innerHTML = `<span class="letter">${letters[index]})</span> ${option}`;
-                optionDiv.onclick = () => checkAnswer(index, optionDiv);
-                optionsContainer.appendChild(optionDiv);
-            });
-        }
+        q.options.forEach((opt, idx) => {
+            const btn = document.createElement('button');
+            btn.className = 'option-btn';
+            btn.innerHTML = `<span class="option-letter">${letters[idx]}</span> <span>${opt}</span>`;
+            btn.onclick = () => selectOption(idx, btn);
+            optionsContainer.appendChild(btn);
+        });
+    }
 
-        function checkAnswer(selectedIndex, selectedDiv) {
-            if (!canSelect) return; // Prevent multiple clicks
-            canSelect = false;
+    function selectOption(selectedIdx, btnElement) {
+        const q = questions[currentIndex];
+        const allBtns = document.querySelectorAll('.option-btn');
+        allBtns.forEach(b => b.disabled = true);
 
-            const currentQ = questions[currentQuestionIndex];
-            const allOptions = document.querySelectorAll('.option');
+        const feedbackBox = document.getElementById('feedbackBox');
+        const isCorrect = selectedIdx === q.answer;
 
-            // Disable all options
-            allOptions.forEach(opt => opt.classList.add('disabled'));
-
-            if (selectedIndex === currentQ.answer) {
-                // Correct Answer
-                selectedDiv.classList.add('correct');
-                score++;
-                scoreValue.textContent = score;
-            } else {
-                // Wrong Answer
-                selectedDiv.classList.add('wrong');
-                // Highlight the correct answer
-                allOptions[currentQ.answer].classList.add('correct');
-            }
-
-            // Show Next Button
-            nextBtn.style.display = 'block';
-            
-            // Update progress bar fully for this question
-            const progressPercent = ((currentQuestionIndex + 1) / questions.length) * 100;
-            progressBar.style.width = `${progressPercent}%`;
-        }
-
-        nextBtn.addEventListener('click', () => {
-            currentQuestionIndex++;
-            if (currentQuestionIndex < questions.length) {
-                loadQuestion();
-            } else {
-                showResult();
-            }
+        userAnswers.push({
+            question: q.en,
+            selected: q.options[selectedIdx],
+            correct: q.options[q.answer],
+            isCorrect: isCorrect
         });
 
-        function showResult() {
-            quizBody.style.display = 'none';
-            quizFooter.style.display = 'none';
-            resultScreen.style.display = 'block';
-            finalScore.textContent = `${score} / ${questions.length}`;
+        if (isCorrect) {
+            score++;
+            btnElement.classList.add('correct');
+            feedbackBox.className = 'feedback correct-fb';
+            feedbackBox.innerText = '✓ Correct! صحیح جواب';
+        } else {
+            btnElement.classList.add('wrong');
+            allBtns[q.answer].classList.add('correct');
+            feedbackBox.className = 'feedback wrong-fb';
+            feedbackBox.innerText = `✗ Wrong! صحیح جواب: ${letters[q.answer]}) ${q.options[q.answer]}`;
         }
 
-        // Start Quiz
-        loadQuestion();
-    </script>
+        const nextBtn = document.getElementById('nextBtn');
+        nextBtn.style.display = 'inline-block';
+        nextBtn.innerText = (currentIndex === questions.length - 1) ? 'Show Results →' : 'Next Question →';
+    }
+
+    function nextQuestion() {
+        currentIndex++;
+        if (currentIndex < questions.length) {
+            loadQuestion();
+        } else {
+            showResults();
+        }
+    }
+
+    function showResults() {
+        document.getElementById('quizArea').style.display = 'none';
+        document.getElementById('resultArea').style.display = 'block';
+        document.getElementById('progressBar').style.width = '100%';
+        document.getElementById('questionCounter').innerText = 'Completed';
+
+        const percentage = Math.round((score / questions.length) * 100);
+        document.getElementById('scoreText').innerText = `${score}/${questions.length}`;
+        document.getElementById('percentText').innerText = `${percentage}%`;
+
+        let msg = '';
+        if (percentage >= 80) msg = 'Excellent! بہت شاندار کارکردگی!';
+        else if (percentage >= 60) msg = 'Good Job! اچھی کوشش ہے، مزید محنت کریں۔';
+        else msg = 'Keep Practicing! دوبارہ کوشش کریں اور سوالات یاد کریں۔';
+
+        document.getElementById('resultMessage').innerText = msg;
+
+        const reviewSection = document.getElementById('reviewSection');
+        reviewSection.innerHTML = '<h4 style="margin-bottom:10px;">Answer Review (Random Order):</h4>';
+        userAnswers.forEach((ans, i) => {
+            const div = document.createElement('div');
+            div.className = `review-item ${ans.isCorrect ? 'pass' : 'fail'}`;
+            div.innerHTML = `
+                <strong>Q${i + 1}: ${ans.question}</strong><br>
+                Your Answer: <span>${ans.selected}</span><br>
+                ${!ans.isCorrect ? `<span style="color:#b91c1c;">Correct Answer: ${ans.correct}</span>` : ''}
+            `;
+            reviewSection.appendChild(div);
+        });
+    }
+
+    function restartQuiz() {
+        startQuiz(); // Re-shuffles questions again!
+    }
+
+    // Initialize Quiz on page load
+    startQuiz();
+</script>
+
 </body>
 </html>
