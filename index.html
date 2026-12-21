@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Introduction to Programming - MCQ Test (40 Questions)</title>
+    <title>Network Topology - MCQ Test (40 Questions)</title>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;600&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         * {
@@ -11,10 +11,10 @@
             margin: 0;
             padding: 0;
         }
- 
+
         body {
             font-family: 'Poppins', sans-serif;
-            background: linear-gradient(135deg, #064e3b 0%, #065f46 50%, #0f766e 100%);
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #0284c7 100%);
             min-height: 100vh;
             display: flex;
             justify-content: center;
@@ -35,7 +35,7 @@
         }
 
         .quiz-header {
-            background: #022c22;
+            background: #0f172a;
             color: #fff;
             padding: 20px 25px;
             display: flex;
@@ -51,8 +51,8 @@
         }
 
         .badge {
-            background: #10b981;
-            color: #022c22;
+            background: #38bdf8;
+            color: #0f172a;
             padding: 6px 14px;
             border-radius: 20px;
             font-size: 0.85rem;
@@ -68,7 +68,7 @@
         .progress-bar {
             height: 100%;
             width: 0%;
-            background: linear-gradient(90deg, #10b981, #3b82f6);
+            background: linear-gradient(90deg, #0284c7, #10b981);
             transition: width 0.3s ease;
         }
 
@@ -127,8 +127,8 @@
         }
 
         .option-btn:hover:not(:disabled) {
-            border-color: #10b981;
-            background: #ecfdf5;
+            border-color: #0284c7;
+            background: #f0f9ff;
             transform: translateY(-1px);
         }
 
@@ -210,7 +210,7 @@
         }
 
         .btn-next {
-            background: #059669;
+            background: #0284c7;
             color: #fff;
             border: none;
             padding: 12px 26px;
@@ -223,7 +223,7 @@
         }
 
         .btn-next:hover {
-            background: #047857;
+            background: #0369a1;
         }
 
         /* Result Screen */
@@ -243,8 +243,8 @@
             width: 135px;
             height: 135px;
             border-radius: 50%;
-            background: #ecfdf5;
-            border: 6px solid #10b981;
+            background: #f0f9ff;
+            border: 6px solid #0284c7;
             display: flex;
             flex-direction: column;
             justify-content: center;
@@ -255,7 +255,7 @@
         .score-circle span {
             font-size: 1.8rem;
             font-weight: 700;
-            color: #047857;
+            color: #0369a1;
         }
 
         .score-circle small {
@@ -270,7 +270,7 @@
         }
 
         .btn-restart {
-            background: #2563eb;
+            background: #10b981;
             color: #fff;
             border: none;
             padding: 12px 28px;
@@ -282,7 +282,7 @@
         }
 
         .btn-restart:hover {
-            background: #1d4ed8;
+            background: #059669;
         }
 
         .review-section {
@@ -332,7 +332,7 @@
 
 <div class="quiz-container">
     <div class="quiz-header">
-        <h1>Introduction to Programming - MCQ Test</h1>
+        <h1>Network Topology - MCQ Test</h1>
         <div class="badge" id="questionCounter">Question 1 / 40</div>
     </div>
     <div class="progress-bar-container">
@@ -356,7 +356,7 @@
 
     <!-- Result Area -->
     <div class="result-screen" id="resultArea">
-        <h2>Programming Test Completed!</h2>
+        <h2>Network Topology Test Completed!</h2>
         <div class="score-circle">
             <span id="scoreText">0/40</span>
             <small id="percentText">0%</small>
@@ -370,244 +370,244 @@
 <script>
     const originalQuestions = [
         {
-            en: "1. What is programming?",
-            ur: "پروگرامنگ کیا ہے؟",
-            options: ["Playing games", "Giving instructions to a computer", "Repairing hardware", "Designing networks"],
+            en: "1. What is Network Topology?",
+            ur: "نیٹ ورک ٹوپولوجی کیا ہے؟",
+            options: ["Type of software", "Layout of network devices", "Internet speed", "Antivirus system"],
             answer: 1
         },
         {
-            en: "2. Which language is considered beginner-friendly?",
-            ur: "کون سی زبان کو ابتدائیوں کے لیے دوست اور آسان سمجھا جاتا ہے؟",
-            options: ["Assembly", "Machine Language", "Python", "Binary"],
-            answer: 2
-        },
-        {
-            en: "3. A computer directly understands:",
-            ur: "کمپیوٹر براہ راست سمجھتا ہے:",
-            options: ["Python", "Java", "Machine Language", "JavaScript"],
-            answer: 2
-        },
-        {
-            en: "4. Which language uses binary numbers (0 and 1)?",
-            ur: "کون سی زبان بائنری نمبرز (0 اور 1) استعمال کرتی ہے؟",
-            options: ["Java", "Python", "Machine Language", "C++"],
-            answer: 2
-        },
-        {
-            en: "5. Who writes programs?",
-            ur: "پروگرام کون لکھتا ہے؟",
-            options: ["Teacher", "Programmer", "Doctor", "Engineer"],
-            answer: 1
-        },
-        {
-            en: "6. Which of the following is a programming language?",
-            ur: "مندرجہ ذیل میں سے کون سی پروگرامنگ زبان ہے؟",
-            options: ["MS Word", "Python", "Google", "Windows"],
-            answer: 1
-        },
-        {
-            en: "7. Python is a:",
-            ur: "Python ایک ہے:",
-            options: ["Low-level language", "High-level language", "Machine language", "Binary language"],
-            answer: 1
-        },
-        {
-            en: "8. Which language commonly uses a compiler?",
-            ur: "کون سی زبان عام طور پر کمپائلر استعمال کرتی ہے؟",
-            options: ["Python", "C++", "HTML", "Binary"],
-            answer: 1
-        },
-        {
-            en: "9. Python mainly uses a:",
-            ur: "Python بنیادی طور پر استعمال کرتا ہے:",
-            options: ["Compiler", "Translator", "Interpreter", "Assembler"],
-            answer: 2
-        },
-        {
-            en: "10. A program is:",
-            ur: "ایک پروگرام ہے:",
-            options: ["A game", "A set of instructions", "A hardware device", "A network"],
-            answer: 1
-        },
-        {
-            en: "11. Which language uses mnemonics like MOV and ADD?",
-            ur: "کون سی زبان MOV اور ADD جیسی یادداشت کا استعمال کرتی ہے؟",
-            options: ["Python", "Java", "Assembly Language", "Machine Language"],
-            answer: 2
-        },
-        {
-            en: "12. The translator for assembly language is:",
-            ur: "اسمبلی زبان کا مترجم ہے:",
-            options: ["Compiler", "Interpreter", "Assembler", "Debugger"],
-            answer: 2
-        },
-        {
-            en: "13. Which language is hardware dependent?",
-            ur: "کون سی زبان ہارڈ ویئر پر منحصر ہے؟",
-            options: ["Python", "Java", "Machine Language", "JavaScript"],
-            answer: 2
-        },
-        {
-            en: "14. High-level languages are easier because they use:",
-            ur: "اعلیٰ درجے کی زبانیں آسان ہیں کیونکہ وہ استعمال کرتی ہیں:",
-            options: ["Binary code", "English-like words", "Hardware instructions", "Signals"],
-            answer: 1
-        },
-        {
-            en: "15. Programming improves:",
-            ur: "پروگرامنگ میں بہتری:",
-            options: ["Drawing skills", "Problem-solving skills", "Singing skills", "Sports skills"],
-            answer: 1
-        },
-        {
-            en: "16. An algorithm is:",
-            ur: "ایک الگورتھم ہے:",
-            options: ["Hardware device", "Step-by-step instructions", "Operating system", "Web browser"],
-            answer: 1
-        },
-        {
-            en: "17. Which comes first in algorithm design?",
-            ur: "الگورتھم ڈیزائن میں سب سے پہلے کون سا آتا ہے؟",
-            options: ["Output", "Programming", "Understanding the problem", "Debugging"],
-            answer: 2
-        },
-        {
-            en: "18. The three main parts of an algorithm are:",
-            ur: "الگورتھم کے تین اہم حصے ہیں:",
-            options: ["Input, Process, Output", "Start, Stop, Exit", "Data, Program, Memory", "Logic, CPU, Hardware"],
+            en: "2. Network topology describes:",
+            ur: "نیٹ ورک ٹوپولوجی بیان کرتی ہے:",
+            options: ["Device arrangement and data flow", "Only cables", "Only routers", "Only speed"],
             answer: 0
         },
         {
-            en: "19. Which characteristic means an algorithm should end after some steps?",
-            ur: "کون سی خصوصیت کا مطلب ہے کہ ایک الگورتھم کو کچھ مراحل کے بعد ختم ہونا چاہیے؟",
-            options: ["Finite", "Accuracy", "Clarity", "Sequence"],
-            answer: 0
-        },
-        {
-            en: "20. A compiler translates:",
-            ur: "کمپائلر ترجمہ کرتا ہے:",
-            options: ["One line at a time", "Entire program at once", "Hardware signals", "Only variables"],
-            answer: 1
-        },
-        {
-            en: "21. An interpreter translates:",
-            ur: "انٹرپریٹر ترجمہ کرتا ہے:",
-            options: ["Whole program", "Binary only", "Line by line", "Hardware directly"],
+            en: "3. Physical topology refers to:",
+            ur: "فزیکل ٹوپولوجی سے مراد ہے:",
+            options: ["Data path", "Logical route", "Actual layout of devices and cables", "Internet protocol"],
             answer: 2
         },
         {
-            en: "22. Python was created by:",
-            ur: "Python کی تحقیق کی گئی تھی (created by):",
-            options: ["Dennis Ritchie", "Guido van Rossum", "James Gosling", "Bill Gates"],
-            answer: 1
-        },
-        {
-            en: "23. Python was introduced in:",
-            ur: "Python کو متعارف کرایا گیا تھا:",
-            options: ["1985", "1991", "2000", "1998"],
-            answer: 1
-        },
-        {
-            en: "24. Python's name was inspired by:",
-            ur: "Python کا نام اس سے متاثر ہوا:",
-            options: ["A snake", "A movie", "A comedy show", "A book"],
-            answer: 2
-        },
-        {
-            en: "25. Which is an example of Python syntax?",
-            ur: "Python نحو کی ایک مثال کیا ہے؟",
-            options: ['cout<<"Hello";', 'print("Hello")', "WRITE Hello", "DISPLAY Hello"],
-            answer: 1
-        },
-        {
-            en: "26. Python code is considered:",
-            ur: "Python کوڈ سمجھا جاتا ہے:",
-            options: ["Complex", "Difficult", "Readable", "Hardware-based"],
-            answer: 2
-        },
-        {
-            en: "27. Machine language uses:",
-            ur: "مشینی زبان استعمال کرتی ہے:",
-            options: ["Letters", "Symbols", "Binary digits", "English words"],
-            answer: 2
-        },
-        {
-            en: "28. Which language gives direct access to hardware?",
-            ur: "کون سی زبان ہارڈ ویئر تک براہ راست رسائی دیتی ہے؟",
-            options: ["Assembly Language", "Python", "Java", "JavaScript"],
-            answer: 0
-        },
-        {
-            en: "29. Which language is commonly used for Android applications?",
-            ur: "اینڈرائیڈ ایپلی کیشنز کے لیے عام طور پر کون سی زبان استعمال ہوتی ہے؟",
-            options: ["Java", "Binary", "Machine Language", "Assembly"],
-            answer: 0
-        },
-        {
-            en: "30. Which language is used in AI according to the text?",
-            ur: "متن کے مطابق AI میں کون سی زبان استعمال ہوتی ہے؟",
-            options: ["Python", "Binary", "Machine Language", "Assembly"],
-            answer: 0
-        },
-        {
-            en: "31. Programs help make work:",
-            ur: "پروگرام کام کرنے میں مدد کرتے ہیں:",
-            options: ["Harder", "Slower", "Easier and faster", "Confusing"],
-            answer: 2
-        },
-        {
-            en: "32. A mistake in program logic can produce:",
-            ur: "پروگرام منطق میں غلطی پیدا کر سکتی ہے:",
-            options: ["Correct output", "Wrong result", "Better performance", "Faster speed"],
-            answer: 1
-        },
-        {
-            en: "33. Which language requires fewer lines of code?",
-            ur: "کس زبان کو کوڈ کی کم لائنوں کی ضرورت ہے؟",
-            options: ["Machine Language", "Python", "Assembly", "Binary"],
-            answer: 1
-        },
-        {
-            en: "34. The CPU executes:",
-            ur: "CPU عمل کرتا ہے:",
-            options: ["Binary instructions", "Images", "Videos", "Browsers"],
-            answer: 0
-        },
-        {
-            en: "35. Which language is most suitable for beginners?",
-            ur: "ابتدائیوں کے لیے کون سی زبان زیادہ موزوں ہے؟",
-            options: ["Machine Language", "Assembly Language", "Python", "Binary"],
-            answer: 2
-        },
-        {
-            en: "36. Which of the following is used for web development?",
-            ur: "مندرجہ ذیل میں سے کون سی ویب ڈویلپمنٹ کے لیے استعمال ہوتی ہے؟",
-            options: ["Python", "Binary", "Machine Language", "Assembly"],
-            answer: 0
-        },
-        {
-            en: "37. Debugging means:",
-            ur: "ڈیبگنگ کا مطلب ہے:",
-            options: ["Creating hardware", "Finding and fixing errors", "Installing software", "Deleting files"],
-            answer: 1
-        },
-        {
-            en: "38. High-level languages increase:",
-            ur: "اعلیٰ سطحی زبانیں میں اضافہ:",
-            options: ["Hardware cost", "Programmer productivity", "CPU size", "Memory usage"],
-            answer: 1
-        },
-        {
-            en: "39. Modern schools use Python because of:",
-            ur: "جدید اسکول Python استعمال کرتے ہیں کیونکہ:",
-            options: ["Difficult syntax", "Hardware dependence", "Simplicity", "Binary code"],
-            answer: 2
-        },
-        {
-            en: "40. Python is used for:",
-            ur: "Python استعمال ہوتا ہے:",
-            options: ["Artificial Intelligence", "Data Science", "Automation", "All of these"],
+            en: "4. Logical topology refers to:",
+            ur: "لاجیکل ٹوپولوجی سے مراد ہے:",
+            options: ["Cable type", "Device color", "Hardware cost", "Path data takes in a network"],
             answer: 3
+        },
+        {
+            en: "5. Devices in a network include:",
+            ur: "نیٹ ورک میں شامل ڈیوائسز ہیں:",
+            options: ["Only computers", "Only printers", "Computers, servers, switches, printers", "Only mobiles"],
+            answer: 2
+        },
+        {
+            en: "6. Wired topology uses:",
+            ur: "وائرڈ ٹوپولوجی میں استعمال ہوتا ہے:",
+            options: ["Physical cables", "Bluetooth", "Wireless signals", "Satellite waves"],
+            answer: 0
+        },
+        {
+            en: "7. Wireless topology uses:",
+            ur: "وائرلیس ٹوپولوجی میں استعمال ہوتا ہے:",
+            options: ["USB cables", "Copper wires", "Radio waves and signals", "Fiber cables"],
+            answer: 2
+        },
+        {
+            en: "8. Transmission medium in wired networks is:",
+            ur: "وائرڈ نیٹ ورک کا ٹرانسمیشن میڈیم ہوتا ہے:",
+            options: ["Air", "Space", "Cables (fiber, copper)", "Bluetooth"],
+            answer: 2
+        },
+        {
+            en: "9. Transmission medium in wireless networks is:",
+            ur: "وائرلیس نیٹ ورک کا میڈیم ہوتا ہے:",
+            options: ["Fiber optic", "Air (radio waves)", "Copper wire", "Ethernet cable"],
+            answer: 1
+        },
+        {
+            en: "10. Wired networks are generally:",
+            ur: "وائرڈ نیٹ ورک عام طور پر ہوتے ہیں:",
+            options: ["Faster and more consistent", "Unstable", "Slower", "Offline"],
+            answer: 0
+        },
+        {
+            en: "11. Wireless networks are usually:",
+            ur: "وائرلیس نیٹ ورک عام طور پر ہوتے ہیں:",
+            options: ["Faster than wired", "Same speed", "Slower than wired", "Cable based"],
+            answer: 2
+        },
+        {
+            en: "12. Wired networks are more:",
+            ur: "وائرڈ نیٹ ورک زیادہ ہوتے ہیں:",
+            options: ["Expensive always", "Secure", "Weak", "Wireless"],
+            answer: 1
+        },
+        {
+            en: "13. Wireless networks are:",
+            ur: "وائرلیس نیٹ ورک ہوتے ہیں:",
+            options: ["Fully secure", "More secure than wired", "Cable protected", "Less secure"],
+            answer: 3
+        },
+        {
+            en: "14. Installation of wired networks is:",
+            ur: "وائرڈ نیٹ ورک کی انسٹالیشن ہوتی ہے:",
+            options: ["Difficult and time-consuming", "Instant", "Easy", "Wireless"],
+            answer: 0
+        },
+        {
+            en: "15. Installation of wireless networks is:",
+            ur: "وائرلیس نیٹ ورک کی انسٹالیشن ہوتی ہے:",
+            options: ["Hard", "Complex", "Easy and quick", "Impossible"],
+            answer: 2
+        },
+        {
+            en: "16. Bus topology uses:",
+            ur: "بس ٹوپولوجی میں استعمال ہوتا ہے:",
+            options: ["Backbone cable", "Router", "Switch", "Satellite"],
+            answer: 0
+        },
+        {
+            en: "17. In Bus topology, data travels in:",
+            ur: "بس ٹوپولوجی میں ڈیٹا فلو ہوتا ہے:",
+            options: ["One direction only", "Circular path", "Random paths", "Both directions along backbone"],
+            answer: 3
+        },
+        {
+            en: "18. Bus topology is:",
+            ur: "بس ٹوپولوجی ہوتی ہے:",
+            options: ["Expensive", "Complex", "Cheap and simple", "Wireless"],
+            answer: 2
+        },
+        {
+            en: "19. Main disadvantage of Bus topology is:",
+            ur: "بس ٹوپولوجی کا بڑا نقصان ہے:",
+            options: ["Failure of backbone affects whole network", "Security", "High speed", "Easy setup"],
+            answer: 0
+        },
+        {
+            en: "20. Star topology uses:",
+            ur: "سٹار ٹوپولوجی میں استعمال ہوتا ہے:",
+            options: ["Backbone", "Central device (hub/switch)", "Ring", "Satellite"],
+            answer: 1
+        },
+        {
+            en: "21. Star topology is most used in:",
+            ur: "سٹار ٹوپولوجی زیادہ استعمال ہوتی ہے:",
+            options: ["Old networks", "Homes and offices", "Military only", "Space systems"],
+            answer: 1
+        },
+        {
+            en: "22. In Star topology, if one device fails:",
+            ur: "سٹار ٹوپولوجی میں اگر ایک ڈیوائس خراب ہو جائے تو:",
+            options: ["Entire network fails", "All stop", "Others continue working", "Internet stops"],
+            answer: 2
+        },
+        {
+            en: "23. Main disadvantage of Star topology is:",
+            ur: "سٹار ٹوپولوجی کا نقصان ہے:",
+            options: ["Failure of central device stops network", "Fast", "Cheap", "Wireless issue"],
+            answer: 0
+        },
+        {
+            en: "24. Ring topology forms a:",
+            ur: "رِنگ ٹوپولوجی بناتی ہے:",
+            options: ["Star", "Closed loop", "Line", "Tree"],
+            answer: 1
+        },
+        {
+            en: "25. Data in ring topology moves in:",
+            ur: "رِنگ ٹوپولوجی میں ڈیٹا چلتا ہے:",
+            options: ["Random direction", "Both directions", "No direction", "One direction only"],
+            answer: 3
+        },
+        {
+            en: "26. Ring topology is:",
+            ur: "رِنگ ٹوپولوجی ہے:",
+            options: ["Rarely used now", "Fastest", "Modern", "Wireless"],
+            answer: 0
+        },
+        {
+            en: "27. Mesh topology means:",
+            ur: "میش ٹوپولوجی کا مطلب ہے:",
+            options: ["One connection", "No connection", "Every device connected to every other device", "Wireless only"],
+            answer: 2
+        },
+        {
+            en: "28. Full mesh means:",
+            ur: "فل میش کا مطلب ہے:",
+            options: ["All devices connected to all others", "One link only", "Partial connections", "No connection"],
+            answer: 0
+        },
+        {
+            en: "29. Mesh topology is:",
+            ur: "میش ٹوپولوجی بہت زیادہ ہوتی ہے:",
+            options: ["Cheapest", "Very expensive", "Weak", "Simple"],
+            answer: 1
+        },
+        {
+            en: "30. Mesh topology is highly:",
+            ur: "میش ٹوپولوجی بہت ہوتی ہے:",
+            options: ["Unstable", "Slow", "Reliable", "Offline"],
+            answer: 2
+        },
+        {
+            en: "31. Hybrid topology is:",
+            ur: "ہائبرڈ ٹوپولوجی ہے:",
+            options: ["Single topology", "Wireless only", "Combination of two or more topologies", "Bus only"],
+            answer: 2
+        },
+        {
+            en: "32. Hybrid topology is used in:",
+            ur: "ہائبرڈ ٹوپولوجی استعمال ہوتی ہے:",
+            options: ["Small homes", "Mobile phones", "Large organizations", "Only laptops"],
+            answer: 2
+        },
+        {
+            en: "33. Wi-Fi topology is similar to:",
+            ur: "وائی فائی ٹوپولوجی ملتی جلتی ہے:",
+            options: ["Bus", "Mesh", "Ring", "Star topology"],
+            answer: 3
+        },
+        {
+            en: "34. Wi-Fi connects through:",
+            ur: "وائی فائی کنیکٹ ہوتا ہے:",
+            options: ["Backbone cable", "Switch only", "Satellite only", "Router or Access Point"],
+            answer: 3
+        },
+        {
+            en: "35. Ad-hoc mode means:",
+            ur: "ایڈ ہاک موڈ کا مطلب ہے:",
+            options: ["Central router", "Cable network", "Devices connect directly to each other", "Fiber network"],
+            answer: 2
+        },
+        {
+            en: "36. Infrastructure mode uses:",
+            ur: "انفراسٹرکچر موڈ میں استعمال ہوتا ہے:",
+            options: ["Central router/access point", "No device", "Direct connection", "Bluetooth only"],
+            answer: 0
+        },
+        {
+            en: "37. Satellite topology is used for:",
+            ur: "سیٹلائٹ ٹوپولوجی کے لیے استعمال ہوتی ہے:",
+            options: ["LAN networks", "Bluetooth", "USB transfer", "Global communication"],
+            answer: 3
+        },
+        {
+            en: "38. Satellite communication includes:",
+            ur: "سیٹلائٹ کمیونیکیشن میں شامل ہوتی ہے:",
+            options: ["Upload only", "Download only", "Uplink and Downlink", "Offline mode"],
+            answer: 2
+        },
+        {
+            en: "39. Radio wave networks require:",
+            ur: "ریڈیو ویو نیٹ ورک ضروری ہے:",
+            options: ["No signal", "Clear line of sight", "Fiber cable", "USB"],
+            answer: 1
+        },
+        {
+            en: "40. Wireless topology has advantage of:",
+            ur: "وائرلیس ٹوپولوجی کا فائدہ ہے:",
+            options: ["High mobility", "No signals", "No mobility", "No communication"],
+            answer: 0
         }
     ];
 
