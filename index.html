@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Operating System - MCQ Test (DIT Part-I)</title>
+    <title>Introduction to ICT - MCQ Test (50 Questions)</title>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;600&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         * {
@@ -14,7 +14,7 @@
 
         body {
             font-family: 'Poppins', sans-serif;
-            background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+            background: linear-gradient(135deg, #1e1b4b 0%, #312e81 50%, #4338ca 100%);
             min-height: 100vh;
             display: flex;
             justify-content: center;
@@ -26,7 +26,7 @@
         .quiz-container {
             background: #ffffff;
             width: 100%;
-            max-width: 750px;
+            max-width: 780px;
             border-radius: 16px;
             box-shadow: 0 15px 35px rgba(0, 0, 0, 0.35);
             overflow: hidden;
@@ -35,7 +35,7 @@
         }
 
         .quiz-header {
-            background: #1e293b;
+            background: #1e1b4b;
             color: #fff;
             padding: 20px 25px;
             display: flex;
@@ -46,13 +46,13 @@
         }
 
         .quiz-header h1 {
-            font-size: 1.25rem;
+            font-size: 1.2rem;
             font-weight: 600;
         }
 
         .badge {
-            background: #f59e0b;
-            color: #0f172a;
+            background: #8b5cf6;
+            color: #fff;
             padding: 6px 14px;
             border-radius: 20px;
             font-size: 0.85rem;
@@ -68,7 +68,7 @@
         .progress-bar {
             height: 100%;
             width: 0%;
-            background: linear-gradient(90deg, #f59e0b, #10b981);
+            background: linear-gradient(90deg, #8b5cf6, #10b981);
             transition: width 0.3s ease;
         }
 
@@ -87,7 +87,7 @@
         }
 
         .question-en {
-            font-size: 1.15rem;
+            font-size: 1.12rem;
             font-weight: 600;
             color: #0f172a;
             margin-bottom: 8px;
@@ -96,7 +96,7 @@
 
         .question-ur {
             font-family: 'Noto Nastaliq Urdu', serif;
-            font-size: 1.15rem;
+            font-size: 1.12rem;
             color: #475569;
             text-align: right;
             direction: rtl;
@@ -119,7 +119,7 @@
             border: 2px solid #e2e8f0;
             background: #f8fafc;
             border-radius: 10px;
-            font-size: 1rem;
+            font-size: 0.98rem;
             font-family: 'Poppins', sans-serif;
             cursor: pointer;
             transition: all 0.2s ease;
@@ -127,8 +127,8 @@
         }
 
         .option-btn:hover:not(:disabled) {
-            border-color: #f59e0b;
-            background: #fffbeb;
+            border-color: #8b5cf6;
+            background: #f5f3ff;
             transform: translateY(-1px);
         }
 
@@ -210,7 +210,7 @@
         }
 
         .btn-next {
-            background: #2563eb;
+            background: #4f46e5;
             color: #fff;
             border: none;
             padding: 12px 26px;
@@ -223,7 +223,7 @@
         }
 
         .btn-next:hover {
-            background: #1d4ed8;
+            background: #4338ca;
         }
 
         /* Result Screen */
@@ -240,11 +240,11 @@
         }
 
         .score-circle {
-            width: 130px;
-            height: 130px;
+            width: 135px;
+            height: 135px;
             border-radius: 50%;
-            background: #eff6ff;
-            border: 6px solid #f59e0b;
+            background: #f5f3ff;
+            border: 6px solid #8b5cf6;
             display: flex;
             flex-direction: column;
             justify-content: center;
@@ -253,9 +253,9 @@
         }
 
         .score-circle span {
-            font-size: 2rem;
+            font-size: 1.8rem;
             font-weight: 700;
-            color: #1d4ed8;
+            color: #4f46e5;
         }
 
         .score-circle small {
@@ -316,10 +316,10 @@
                 padding: 20px 16px;
             }
             .question-en {
-                font-size: 1.05rem;
+                font-size: 1rem;
             }
             .option-btn {
-                font-size: 0.92rem;
+                font-size: 0.9rem;
                 padding: 12px 14px;
             }
             .shuffle-note {
@@ -332,8 +332,8 @@
 
 <div class="quiz-container">
     <div class="quiz-header">
-        <h1>Operating System - MCQ Test</h1>
-        <div class="badge" id="questionCounter">Question 1 / 15</div>
+        <h1>Introduction to ICT - MCQ Test</h1>
+        <div class="badge" id="questionCounter">Question 1 / 50</div>
     </div>
     <div class="progress-bar-container">
         <div class="progress-bar" id="progressBar"></div>
@@ -349,16 +349,16 @@
             <div class="feedback" id="feedbackBox"></div>
         </div>
         <div class="quiz-footer">
-            <span class="shuffle-note">🔀 Questions are randomized every attempt</span>
+            <span class="shuffle-note">🔀 50 Questions randomized every attempt</span>
             <button class="btn-next" id="nextBtn" onclick="nextQuestion()">Next Question &rarr;</button>
         </div>
     </div>
 
     <!-- Result Area -->
     <div class="result-screen" id="resultArea">
-        <h2>Test Completed!</h2>
+        <h2>ICT Test Completed!</h2>
         <div class="score-circle">
-            <span id="scoreText">0/15</span>
+            <span id="scoreText">0/50</span>
             <small id="percentText">0%</small>
         </div>
         <p class="result-msg" id="resultMessage"></p>
@@ -369,171 +369,56 @@
 
 <script>
     const originalQuestions = [
-        {
-            en: "1. What is the main purpose of an Operating System?",
-            ur: "آپریٹنگ سسٹم کا بنیادی مقصد کیا ہے؟",
-            options: [
-                "To design hardware components",
-                "To manage hardware and software resources",
-                "To create websites",
-                "To develop mobile applications"
-            ],
-            answer: 1
-        },
-        {
-            en: "2. Which of the following software loads first when a computer is turned on?",
-            ur: "کمپیوٹر آن ہونے پر سب سے پہلے کون سا سافٹ ویئر لوڈ ہوتا ہے؟",
-            options: [
-                "Application software",
-                "Web browser",
-                "Operating System",
-                "Word processor"
-            ],
-            answer: 2
-        },
-        {
-            en: "3. The operating system acts as a bridge between:",
-            ur: "آپریٹنگ سسٹم کس کے درمیان پل (bridge) کا کام کرتا ہے؟",
-            options: [
-                "Software and internet",
-                "User and computer hardware",
-                "Hardware and electricity",
-                "Printer and keyboard"
-            ],
-            answer: 1
-        },
-        {
-            en: "4. Which of the following is an example of a desktop operating system?",
-            ur: "درج ذیل میں سے کون سا ڈیسک ٹاپ آپریٹنگ سسٹم کی مثال ہے؟",
-            options: [
-                "Android",
-                "iOS",
-                "Windows",
-                "WhatsApp"
-            ],
-            answer: 2
-        },
-        {
-            en: "5. In a Batch Operating System, jobs are processed:",
-            ur: "بیچ آپریٹنگ سسٹم میں کام کیسے ہوتے ہیں؟",
-            options: [
-                "One at a time with user interaction",
-                "In groups without user interaction",
-                "Only during night time",
-                "Only on mobile devices"
-            ],
-            answer: 1
-        },
-        {
-            en: "6. Which operating system allows multiple programs to be loaded into memory at the same time?",
-            ur: "کون سا سسٹم ایک وقت میں کئی پروگرام میموری میں رکھتا ہے؟",
-            options: [
-                "Batch Operating System",
-                "Multiprogramming Operating System",
-                "Real-Time Operating System",
-                "Network Operating System"
-            ],
-            answer: 1
-        },
-        {
-            en: "7. A system that uses multiple processors to execute tasks simultaneously is called:",
-            ur: "ایک سے زیادہ پروسیسر استعمال کرنے والا سسٹم کیا کہلاتا ہے؟",
-            options: [
-                "Multitasking OS",
-                "Multiprocessing OS",
-                "Time Sharing OS",
-                "Network OS"
-            ],
-            answer: 1
-        },
-        {
-            en: "8. Which operating system allows a user to run several programs at the same time?",
-            ur: "کون سا سسٹم ایک وقت میں کئی پروگرام چلانے دیتا ہے؟",
-            options: [
-                "Multitasking Operating System",
-                "Batch Operating System",
-                "Distributed Operating System",
-                "Real-Time Operating System"
-            ],
-            answer: 0
-        },
-        {
-            en: "9. A Network Operating System mainly manages:",
-            ur: "نیٹ ورک آپریٹنگ سسٹم کیا مینج کرتا ہے؟",
-            options: [
-                "Mobile applications",
-                "Standalone computers",
-                "Computers connected through a network",
-                "Video games"
-            ],
-            answer: 2
-        },
-        {
-            en: "10. A Real-Time Operating System is mainly used where:",
-            ur: "ریئل ٹائم آپریٹنگ سسٹم کہاں استعمال ہوتا ہے؟",
-            options: [
-                "Internet speed is high",
-                "Tasks must be completed within strict time limits",
-                "Only one user works on a computer",
-                "Data is stored in the cloud"
-            ],
-            answer: 1
-        },
-        {
-            en: "11. In a Time Sharing Operating System, CPU time is divided into:",
-            ur: "ٹائم شیئرنگ آپریٹنگ سسٹم میں CPU وقت کس میں تقسیم ہوتا ہے؟",
-            options: [
-                "Tasks",
-                "Programs",
-                "Time slices",
-                "Files"
-            ],
-            answer: 2
-        },
-        {
-            en: "12. A Distributed Operating System makes multiple computers appear as:",
-            ur: "ڈسٹری بیوٹڈ آپریٹنگ سسٹم کمپیوٹرز کو کیا بنا کر دکھاتا ہے؟",
-            options: [
-                "Separate systems",
-                "Independent networks",
-                "A single system",
-                "Multiple users"
-            ],
-            answer: 2
-        },
-        {
-            en: "13. Which mobile operating system is developed by Google?",
-            ur: "کون سا موبائل OS گوگل نے بنایا؟",
-            options: [
-                "iOS",
-                "Android",
-                "Windows",
-                "macOS"
-            ],
-            answer: 1
-        },
-        {
-            en: "14. Android is based on which kernel?",
-            ur: "Android کس kernel پر مبنی ہے؟",
-            options: [
-                "Windows kernel",
-                "Apple kernel",
-                "Linux kernel",
-                "Java kernel"
-            ],
-            answer: 2
-        },
-        {
-            en: "15. Applications for iOS devices are downloaded from the:",
-            ur: "iOS ڈیوائسز کی ایپلیکیشنز کہاں سے ڈاؤن لوڈ ہوتی ہیں؟",
-            options: [
-                "Google Play Store",
-                "Apple App Store",
-                "Microsoft Store",
-                "Linux Store"
-            ],
-            answer: 1
-        }
+        { en: "1. The word computer is derived from the word:", ur: "لفظ کمپیوٹر ماخوذ ہے۔", options: ["Count", "Calculate", "Compute", "Add"], answer: 2 },
+        { en: "2. A computer is an ______ machine.", ur: "کمپیوٹر ایک ------ مشین ہے۔", options: ["Mechanical", "Electronic", "Manual", "Digital"], answer: 1 },
+        { en: "3. Computer data is first taken as:", ur: "پہلے کمپیوٹر ڈیٹا دیا جاتا ہے بطور", options: ["Output", "Input", "Storage", "Result"], answer: 1 },
+        { en: "4. Computer hardware means:", ur: "کمپیوٹر ہارڈ ویئر سے مراد ہے۔", options: ["Programs", "Instructions", "Physical parts", "Commands"], answer: 2 },
+        { en: "5. Which is the earliest counting device?", ur: "سب سے پہلے گنتی کرنے والی ڈیوائس ہے۔", options: ["Pascaline", "Abacus", "ENIAC", "Calculator"], answer: 1 },
+        { en: "6. Pascaline was invented by:", ur: "Pascaline کو ایجاد کیا۔", options: ["Babbage", "Leibniz", "Pascal", "Ada"], answer: 2 },
+        { en: "7. Analytical Engine was designed by:", ur: "اینالیٹیکل انجن کو ڈیزائن کیا تھا۔", options: ["Pascal", "Leibniz", "Babbage", "Newton"], answer: 2 },
+        { en: "8. First programmer was:", ur: "فرسٹ پروگرامر ہے۔", options: ["Ada Lovelace", "Pascal", "Bill Gates", "Turing"], answer: 0 },
+        { en: "9. First generation computers used:", ur: "فرسٹ جنریشن کمپیوٹرز استعمال کرتے تھے۔", options: ["Transistors", "ICs", "Vacuum tubes", "Chips"], answer: 2 },
+        { en: "10. ENIAC was built in:", ur: "ENIAC کو -------- میں بنایا گیا۔", options: ["China", "Germany", "USA", "Japan"], answer: 2 },
+        { en: "11. Second generation computers used:", ur: "سیکنڈ جنریشن کمپیوٹرز استعمال کرتے تھے۔", options: ["Tubes", "Transistors", "ICs", "Microchips"], answer: 1 },
+        { en: "12. FORTRAN is a:", ur: "FORTRAN ہے۔", options: ["Hardware", "Device", "Language", "Machine"], answer: 2 },
+        { en: "13. Third generation computers used:", ur: "تھرڈ جنریشن کمپیوٹرز استعمال کرتے تھے۔", options: ["ICs", "Tubes", "Wires", "Valves"], answer: 0 },
+        { en: "14. Fourth generation began with:", ur: "فورتھ جنریشن کمپیوٹرز کا آغاز کس سے ہوا۔", options: ["IC", "Microprocessor", "Transistor", "Tube"], answer: 1 },
+        { en: "15. Intel 4004 is a:", ur: "Intel 4004 ایک ہے۔", options: ["Monitor", "Microprocessor", "Keyboard", "Printer"], answer: 1 },
+        { en: "16. Fifth generation focuses on:", ur: "ففتھ جنریشن کمپیوٹرز کا فوکس ہے۔", options: ["Games", "AI", "Typing", "Printing"], answer: 1 },
+        { en: "17. CPU stands for:", ur: "CPU کا مطلب ہے۔", options: ["Control Unit", "Central Process", "Central Unit", "Central Processing"], answer: 3 },
+        { en: "18. CPU is called the:", ur: "CPU کو کمپیوٹر کا کہا جاتا ہے۔", options: ["Heart", "Brain", "Memory", "Power"], answer: 1 },
+        { en: "19. RAM stores data:", ur: "ریم ڈیٹا کو سٹور کرتی ہے۔", options: ["Permanently", "Slowly", "Temporarily", "Externally"], answer: 2 },
+        { en: "20. Data in RAM is lost when:", ur: "ریم میں ڈیٹا ضائع ہو جاتا ہے جب", options: ["Restart", "Shutdown", "Save", "Click"], answer: 1 },
+        { en: "21. SSD is faster than:", ur: "SSD کس سے تیز ہے۔", options: ["RAM", "DVD", "HDD", "USB"], answer: 2 },
+        { en: "22. Keyboard is an:", ur: "کی بورڈ ہے۔", options: ["Output", "Input", "Storage", "Power"], answer: 1 },
+        { en: "23. Monitor is an ------- device.", ur: "مانیٹر ایک ------ ڈیوائس ہے۔", options: ["Input", "Storage", "Output", "Memory"], answer: 2 },
+        { en: "24. PSU converts AC into:", ur: "پاور سپلائی یونٹ AC کو تبدیل کرتی ہے۔", options: ["AC", "DC", "Heat", "Light"], answer: 1 },
+        { en: "25. Graphic card is an:", ur: "گرافک کارڈ ہوتا ہے۔", options: ["Input", "Expansion card", "Software", "Memory"], answer: 1 },
+        { en: "26. Software means:", ur: "سافٹ ویئر کا مطلب ہے۔", options: ["Programs", "Devices", "Cables", "Chips"], answer: 0 },
+        { en: "27. Main system software is:", ur: "مین سسٹم سوفٹ ویئر ہے۔", options: ["Word", "Excel", "Windows", "Paint"], answer: 2 },
+        { en: "28. Microsoft Word is:", ur: "مائیکروسافٹ ورڈ ہے۔", options: ["System software", "Utility", "Application software", "Driver"], answer: 2 },
+        { en: "29. A program is a set of:", ur: "پروگرام ہے ایک۔", options: ["Devices", "Instructions", "Wires", "Chips"], answer: 1 },
+        { en: "30. Writing code is part of:", ur: "کوڈ لکھنا حصہ ہے۔", options: ["Testing", "Designing", "Coding", "Installing"], answer: 2 },
+        { en: "31. Desktop computer is:", ur: "ڈیسک ٹاپ کمپیوٹر ہوتا ہے۔", options: ["Portable", "Fixed", "Wearable", "Tiny"], answer: 1 },
+        { en: "32. Smartphones are:", ur: "اسمارٹ فونز ہوتے ہیں۔", options: ["Servers", "Desktops", "Mobile devices", "Mainframes"], answer: 2 },
+        { en: "33. Embedded computers perform:", ur: "ایمبیڈڈ کمپیوٹرز کرتے ہیں۔", options: ["Many tasks", "Specific tasks", "No tasks", "Random tasks"], answer: 1 },
+        { en: "34. PlayStation 5 is a:", ur: "پلے سٹیشن 5 ہے۔", options: ["Server", "Console", "Mainframe", "Tablet"], answer: 1 },
+        { en: "35. Servers provide:", ur: "سرورز فراہم کرتے ہیں۔", options: ["Games", "Data", "Heat", "Power"], answer: 1 },
+        { en: "36. Thin clients depend on:", ur: "تھن کلائنٹس کا انحصار کس پر ہوتا ہے۔", options: ["Printer", "Server", "Mouse", "Scanner"], answer: 1 },
+        { en: "37. Mainframes are used by:", ur: "مین فریم کمپیوٹرز استعمال کیا جاتا ہے۔", options: ["Homes", "Banks", "Shops", "Students"], answer: 1 },
+        { en: "38. Supercomputers are used for:", ur: "سپر کمپیوٹرز کو استعمال کیا جاتا ہے۔", options: ["Typing", "Gaming", "Forecasting", "Drawing"], answer: 2 },
+        { en: "39. Computers in hospitals store:", ur: "ہسپتالوں میں کمپیوٹرز سٹور کرتے ہیں۔", options: ["Games", "Records", "Songs", "Photos"], answer: 1 },
+        { en: "40. In education, computers help in:", ur: "ایجوکیشن میں کمپیوٹرز مدد کرتے ہیں۔", options: ["Cooking", "Driving", "Learning", "Farming"], answer: 2 },
+        { en: "41. The Analytical Engine had a:", ur: "اینالیٹیکل انجن میں ہوتی ہے۔", options: ["Printer", "Memory", "Monitor", "Mouse"], answer: 1 },
+        { en: "42. Vacuum tubes produced a lot of:", ur: "ویکیوم ٹیوب بہت زیادہ پیدا کرتی ہیں۔", options: ["Sound", "Light", "Heat", "Smoke"], answer: 2 },
+        { en: "43. Operating system controls:", ur: "آپریٹنگ سسٹم کنٹرول کرتا ہے۔", options: ["Hardware", "Books", "Teachers", "Cars"], answer: 0 },
+        { en: "44. USB flash drive is a:", ur: "USB فلیش ڈرائیو ہوتی ہے۔", options: ["Input", "Output", "Storage device", "Software"], answer: 2 },
+        { en: "45. Motherboard is a main:", ur: "مدر بورڈ ایک مین ------ ہے۔", options: ["Cable", "Circuit board", "Program", "Screen"], answer: 1 },
+        { en: "46. Wi-Fi is a:", ur: "وائی فائی ایک ------ ہے۔", options: ["Game", "Software", "Device", "Communication device"], answer: 3 },
+        { en: "47. Software development starts with:", ur: "سوفٹ ویئر ڈویلپمنٹ شروع ہوتی ہے۔", options: ["Coding", "Testing", "Problem study", "Printing"], answer: 2 },
+        { en: "48. Personal computers are used by:", ur: "پرسنل کمپیوٹرز کو استعمال کیا جاتا ہے۔", options: ["Many users", "One user", "No user", "Servers"], answer: 1 },
+        { en: "49. Supercomputers are used in:", ur: "سپر کمپیوٹرز استعمال ہوتے ہیں۔", options: ["Farming", "Weather study", "Cooking", "Typing"], answer: 1 },
+        { en: "50. Application software works on:", ur: "ایپلیکیشن سوفٹ ویئر کام کرتا ہے۔", options: ["Hardware", "CPU", "Operating system", "Printer"], answer: 2 }
     ];
 
     let questions = [];
@@ -542,7 +427,6 @@
     let userAnswers = [];
     const letters = ['A', 'B', 'C', 'D'];
 
-    // Fisher-Yates Shuffle Algorithm to randomize sequence
     function shuffleArray(array) {
         const arr = [...array];
         for (let i = arr.length - 1; i > 0; i--) {
@@ -663,10 +547,9 @@
     }
 
     function restartQuiz() {
-        startQuiz(); // Re-shuffles questions again!
+        startQuiz();
     }
 
-    // Initialize Quiz on page load
     startQuiz();
 </script>
 
