@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Introduction to ICT - MCQ Test (50 Questions)</title>
+    <title>Introduction to Programming - MCQ Test (40 Questions)</title>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;600&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         * {
@@ -14,7 +14,7 @@
 
         body {
             font-family: 'Poppins', sans-serif;
-            background: linear-gradient(135deg, #1e1b4b 0%, #312e81 50%, #4338ca 100%);
+            background: linear-gradient(135deg, #064e3b 0%, #065f46 50%, #0f766e 100%);
             min-height: 100vh;
             display: flex;
             justify-content: center;
@@ -35,7 +35,7 @@
         }
 
         .quiz-header {
-            background: #1e1b4b;
+            background: #022c22;
             color: #fff;
             padding: 20px 25px;
             display: flex;
@@ -51,8 +51,8 @@
         }
 
         .badge {
-            background: #8b5cf6;
-            color: #fff;
+            background: #10b981;
+            color: #022c22;
             padding: 6px 14px;
             border-radius: 20px;
             font-size: 0.85rem;
@@ -68,7 +68,7 @@
         .progress-bar {
             height: 100%;
             width: 0%;
-            background: linear-gradient(90deg, #8b5cf6, #10b981);
+            background: linear-gradient(90deg, #10b981, #3b82f6);
             transition: width 0.3s ease;
         }
 
@@ -127,8 +127,8 @@
         }
 
         .option-btn:hover:not(:disabled) {
-            border-color: #8b5cf6;
-            background: #f5f3ff;
+            border-color: #10b981;
+            background: #ecfdf5;
             transform: translateY(-1px);
         }
 
@@ -210,7 +210,7 @@
         }
 
         .btn-next {
-            background: #4f46e5;
+            background: #059669;
             color: #fff;
             border: none;
             padding: 12px 26px;
@@ -223,7 +223,7 @@
         }
 
         .btn-next:hover {
-            background: #4338ca;
+            background: #047857;
         }
 
         /* Result Screen */
@@ -243,8 +243,8 @@
             width: 135px;
             height: 135px;
             border-radius: 50%;
-            background: #f5f3ff;
-            border: 6px solid #8b5cf6;
+            background: #ecfdf5;
+            border: 6px solid #10b981;
             display: flex;
             flex-direction: column;
             justify-content: center;
@@ -255,7 +255,7 @@
         .score-circle span {
             font-size: 1.8rem;
             font-weight: 700;
-            color: #4f46e5;
+            color: #047857;
         }
 
         .score-circle small {
@@ -270,7 +270,7 @@
         }
 
         .btn-restart {
-            background: #10b981;
+            background: #2563eb;
             color: #fff;
             border: none;
             padding: 12px 28px;
@@ -282,7 +282,7 @@
         }
 
         .btn-restart:hover {
-            background: #059669;
+            background: #1d4ed8;
         }
 
         .review-section {
@@ -332,8 +332,8 @@
 
 <div class="quiz-container">
     <div class="quiz-header">
-        <h1>Introduction to ICT - MCQ Test</h1>
-        <div class="badge" id="questionCounter">Question 1 / 50</div>
+        <h1>Introduction to Programming - MCQ Test</h1>
+        <div class="badge" id="questionCounter">Question 1 / 40</div>
     </div>
     <div class="progress-bar-container">
         <div class="progress-bar" id="progressBar"></div>
@@ -349,16 +349,16 @@
             <div class="feedback" id="feedbackBox"></div>
         </div>
         <div class="quiz-footer">
-            <span class="shuffle-note">🔀 50 Questions randomized every attempt</span>
+            <span class="shuffle-note">🔀 40 Questions randomized every attempt</span>
             <button class="btn-next" id="nextBtn" onclick="nextQuestion()">Next Question &rarr;</button>
         </div>
     </div>
 
     <!-- Result Area -->
     <div class="result-screen" id="resultArea">
-        <h2>ICT Test Completed!</h2>
+        <h2>Programming Test Completed!</h2>
         <div class="score-circle">
-            <span id="scoreText">0/50</span>
+            <span id="scoreText">0/40</span>
             <small id="percentText">0%</small>
         </div>
         <p class="result-msg" id="resultMessage"></p>
@@ -369,56 +369,246 @@
 
 <script>
     const originalQuestions = [
-        { en: "1. The word computer is derived from the word:", ur: "لفظ کمپیوٹر ماخوذ ہے۔", options: ["Count", "Calculate", "Compute", "Add"], answer: 2 },
-        { en: "2. A computer is an ______ machine.", ur: "کمپیوٹر ایک ------ مشین ہے۔", options: ["Mechanical", "Electronic", "Manual", "Digital"], answer: 1 },
-        { en: "3. Computer data is first taken as:", ur: "پہلے کمپیوٹر ڈیٹا دیا جاتا ہے بطور", options: ["Output", "Input", "Storage", "Result"], answer: 1 },
-        { en: "4. Computer hardware means:", ur: "کمپیوٹر ہارڈ ویئر سے مراد ہے۔", options: ["Programs", "Instructions", "Physical parts", "Commands"], answer: 2 },
-        { en: "5. Which is the earliest counting device?", ur: "سب سے پہلے گنتی کرنے والی ڈیوائس ہے۔", options: ["Pascaline", "Abacus", "ENIAC", "Calculator"], answer: 1 },
-        { en: "6. Pascaline was invented by:", ur: "Pascaline کو ایجاد کیا۔", options: ["Babbage", "Leibniz", "Pascal", "Ada"], answer: 2 },
-        { en: "7. Analytical Engine was designed by:", ur: "اینالیٹیکل انجن کو ڈیزائن کیا تھا۔", options: ["Pascal", "Leibniz", "Babbage", "Newton"], answer: 2 },
-        { en: "8. First programmer was:", ur: "فرسٹ پروگرامر ہے۔", options: ["Ada Lovelace", "Pascal", "Bill Gates", "Turing"], answer: 0 },
-        { en: "9. First generation computers used:", ur: "فرسٹ جنریشن کمپیوٹرز استعمال کرتے تھے۔", options: ["Transistors", "ICs", "Vacuum tubes", "Chips"], answer: 2 },
-        { en: "10. ENIAC was built in:", ur: "ENIAC کو -------- میں بنایا گیا۔", options: ["China", "Germany", "USA", "Japan"], answer: 2 },
-        { en: "11. Second generation computers used:", ur: "سیکنڈ جنریشن کمپیوٹرز استعمال کرتے تھے۔", options: ["Tubes", "Transistors", "ICs", "Microchips"], answer: 1 },
-        { en: "12. FORTRAN is a:", ur: "FORTRAN ہے۔", options: ["Hardware", "Device", "Language", "Machine"], answer: 2 },
-        { en: "13. Third generation computers used:", ur: "تھرڈ جنریشن کمپیوٹرز استعمال کرتے تھے۔", options: ["ICs", "Tubes", "Wires", "Valves"], answer: 0 },
-        { en: "14. Fourth generation began with:", ur: "فورتھ جنریشن کمپیوٹرز کا آغاز کس سے ہوا۔", options: ["IC", "Microprocessor", "Transistor", "Tube"], answer: 1 },
-        { en: "15. Intel 4004 is a:", ur: "Intel 4004 ایک ہے۔", options: ["Monitor", "Microprocessor", "Keyboard", "Printer"], answer: 1 },
-        { en: "16. Fifth generation focuses on:", ur: "ففتھ جنریشن کمپیوٹرز کا فوکس ہے۔", options: ["Games", "AI", "Typing", "Printing"], answer: 1 },
-        { en: "17. CPU stands for:", ur: "CPU کا مطلب ہے۔", options: ["Control Unit", "Central Process", "Central Unit", "Central Processing"], answer: 3 },
-        { en: "18. CPU is called the:", ur: "CPU کو کمپیوٹر کا کہا جاتا ہے۔", options: ["Heart", "Brain", "Memory", "Power"], answer: 1 },
-        { en: "19. RAM stores data:", ur: "ریم ڈیٹا کو سٹور کرتی ہے۔", options: ["Permanently", "Slowly", "Temporarily", "Externally"], answer: 2 },
-        { en: "20. Data in RAM is lost when:", ur: "ریم میں ڈیٹا ضائع ہو جاتا ہے جب", options: ["Restart", "Shutdown", "Save", "Click"], answer: 1 },
-        { en: "21. SSD is faster than:", ur: "SSD کس سے تیز ہے۔", options: ["RAM", "DVD", "HDD", "USB"], answer: 2 },
-        { en: "22. Keyboard is an:", ur: "کی بورڈ ہے۔", options: ["Output", "Input", "Storage", "Power"], answer: 1 },
-        { en: "23. Monitor is an ------- device.", ur: "مانیٹر ایک ------ ڈیوائس ہے۔", options: ["Input", "Storage", "Output", "Memory"], answer: 2 },
-        { en: "24. PSU converts AC into:", ur: "پاور سپلائی یونٹ AC کو تبدیل کرتی ہے۔", options: ["AC", "DC", "Heat", "Light"], answer: 1 },
-        { en: "25. Graphic card is an:", ur: "گرافک کارڈ ہوتا ہے۔", options: ["Input", "Expansion card", "Software", "Memory"], answer: 1 },
-        { en: "26. Software means:", ur: "سافٹ ویئر کا مطلب ہے۔", options: ["Programs", "Devices", "Cables", "Chips"], answer: 0 },
-        { en: "27. Main system software is:", ur: "مین سسٹم سوفٹ ویئر ہے۔", options: ["Word", "Excel", "Windows", "Paint"], answer: 2 },
-        { en: "28. Microsoft Word is:", ur: "مائیکروسافٹ ورڈ ہے۔", options: ["System software", "Utility", "Application software", "Driver"], answer: 2 },
-        { en: "29. A program is a set of:", ur: "پروگرام ہے ایک۔", options: ["Devices", "Instructions", "Wires", "Chips"], answer: 1 },
-        { en: "30. Writing code is part of:", ur: "کوڈ لکھنا حصہ ہے۔", options: ["Testing", "Designing", "Coding", "Installing"], answer: 2 },
-        { en: "31. Desktop computer is:", ur: "ڈیسک ٹاپ کمپیوٹر ہوتا ہے۔", options: ["Portable", "Fixed", "Wearable", "Tiny"], answer: 1 },
-        { en: "32. Smartphones are:", ur: "اسمارٹ فونز ہوتے ہیں۔", options: ["Servers", "Desktops", "Mobile devices", "Mainframes"], answer: 2 },
-        { en: "33. Embedded computers perform:", ur: "ایمبیڈڈ کمپیوٹرز کرتے ہیں۔", options: ["Many tasks", "Specific tasks", "No tasks", "Random tasks"], answer: 1 },
-        { en: "34. PlayStation 5 is a:", ur: "پلے سٹیشن 5 ہے۔", options: ["Server", "Console", "Mainframe", "Tablet"], answer: 1 },
-        { en: "35. Servers provide:", ur: "سرورز فراہم کرتے ہیں۔", options: ["Games", "Data", "Heat", "Power"], answer: 1 },
-        { en: "36. Thin clients depend on:", ur: "تھن کلائنٹس کا انحصار کس پر ہوتا ہے۔", options: ["Printer", "Server", "Mouse", "Scanner"], answer: 1 },
-        { en: "37. Mainframes are used by:", ur: "مین فریم کمپیوٹرز استعمال کیا جاتا ہے۔", options: ["Homes", "Banks", "Shops", "Students"], answer: 1 },
-        { en: "38. Supercomputers are used for:", ur: "سپر کمپیوٹرز کو استعمال کیا جاتا ہے۔", options: ["Typing", "Gaming", "Forecasting", "Drawing"], answer: 2 },
-        { en: "39. Computers in hospitals store:", ur: "ہسپتالوں میں کمپیوٹرز سٹور کرتے ہیں۔", options: ["Games", "Records", "Songs", "Photos"], answer: 1 },
-        { en: "40. In education, computers help in:", ur: "ایجوکیشن میں کمپیوٹرز مدد کرتے ہیں۔", options: ["Cooking", "Driving", "Learning", "Farming"], answer: 2 },
-        { en: "41. The Analytical Engine had a:", ur: "اینالیٹیکل انجن میں ہوتی ہے۔", options: ["Printer", "Memory", "Monitor", "Mouse"], answer: 1 },
-        { en: "42. Vacuum tubes produced a lot of:", ur: "ویکیوم ٹیوب بہت زیادہ پیدا کرتی ہیں۔", options: ["Sound", "Light", "Heat", "Smoke"], answer: 2 },
-        { en: "43. Operating system controls:", ur: "آپریٹنگ سسٹم کنٹرول کرتا ہے۔", options: ["Hardware", "Books", "Teachers", "Cars"], answer: 0 },
-        { en: "44. USB flash drive is a:", ur: "USB فلیش ڈرائیو ہوتی ہے۔", options: ["Input", "Output", "Storage device", "Software"], answer: 2 },
-        { en: "45. Motherboard is a main:", ur: "مدر بورڈ ایک مین ------ ہے۔", options: ["Cable", "Circuit board", "Program", "Screen"], answer: 1 },
-        { en: "46. Wi-Fi is a:", ur: "وائی فائی ایک ------ ہے۔", options: ["Game", "Software", "Device", "Communication device"], answer: 3 },
-        { en: "47. Software development starts with:", ur: "سوفٹ ویئر ڈویلپمنٹ شروع ہوتی ہے۔", options: ["Coding", "Testing", "Problem study", "Printing"], answer: 2 },
-        { en: "48. Personal computers are used by:", ur: "پرسنل کمپیوٹرز کو استعمال کیا جاتا ہے۔", options: ["Many users", "One user", "No user", "Servers"], answer: 1 },
-        { en: "49. Supercomputers are used in:", ur: "سپر کمپیوٹرز استعمال ہوتے ہیں۔", options: ["Farming", "Weather study", "Cooking", "Typing"], answer: 1 },
-        { en: "50. Application software works on:", ur: "ایپلیکیشن سوفٹ ویئر کام کرتا ہے۔", options: ["Hardware", "CPU", "Operating system", "Printer"], answer: 2 }
+        {
+            en: "1. What is programming?",
+            ur: "پروگرامنگ کیا ہے؟",
+            options: ["Playing games", "Giving instructions to a computer", "Repairing hardware", "Designing networks"],
+            answer: 1
+        },
+        {
+            en: "2. Which language is considered beginner-friendly?",
+            ur: "کون سی زبان کو ابتدائیوں کے لیے دوست اور آسان سمجھا جاتا ہے؟",
+            options: ["Assembly", "Machine Language", "Python", "Binary"],
+            answer: 2
+        },
+        {
+            en: "3. A computer directly understands:",
+            ur: "کمپیوٹر براہ راست سمجھتا ہے:",
+            options: ["Python", "Java", "Machine Language", "JavaScript"],
+            answer: 2
+        },
+        {
+            en: "4. Which language uses binary numbers (0 and 1)?",
+            ur: "کون سی زبان بائنری نمبرز (0 اور 1) استعمال کرتی ہے؟",
+            options: ["Java", "Python", "Machine Language", "C++"],
+            answer: 2
+        },
+        {
+            en: "5. Who writes programs?",
+            ur: "پروگرام کون لکھتا ہے؟",
+            options: ["Teacher", "Programmer", "Doctor", "Engineer"],
+            answer: 1
+        },
+        {
+            en: "6. Which of the following is a programming language?",
+            ur: "مندرجہ ذیل میں سے کون سی پروگرامنگ زبان ہے؟",
+            options: ["MS Word", "Python", "Google", "Windows"],
+            answer: 1
+        },
+        {
+            en: "7. Python is a:",
+            ur: "Python ایک ہے:",
+            options: ["Low-level language", "High-level language", "Machine language", "Binary language"],
+            answer: 1
+        },
+        {
+            en: "8. Which language commonly uses a compiler?",
+            ur: "کون سی زبان عام طور پر کمپائلر استعمال کرتی ہے؟",
+            options: ["Python", "C++", "HTML", "Binary"],
+            answer: 1
+        },
+        {
+            en: "9. Python mainly uses a:",
+            ur: "Python بنیادی طور پر استعمال کرتا ہے:",
+            options: ["Compiler", "Translator", "Interpreter", "Assembler"],
+            answer: 2
+        },
+        {
+            en: "10. A program is:",
+            ur: "ایک پروگرام ہے:",
+            options: ["A game", "A set of instructions", "A hardware device", "A network"],
+            answer: 1
+        },
+        {
+            en: "11. Which language uses mnemonics like MOV and ADD?",
+            ur: "کون سی زبان MOV اور ADD جیسی یادداشت کا استعمال کرتی ہے؟",
+            options: ["Python", "Java", "Assembly Language", "Machine Language"],
+            answer: 2
+        },
+        {
+            en: "12. The translator for assembly language is:",
+            ur: "اسمبلی زبان کا مترجم ہے:",
+            options: ["Compiler", "Interpreter", "Assembler", "Debugger"],
+            answer: 2
+        },
+        {
+            en: "13. Which language is hardware dependent?",
+            ur: "کون سی زبان ہارڈ ویئر پر منحصر ہے؟",
+            options: ["Python", "Java", "Machine Language", "JavaScript"],
+            answer: 2
+        },
+        {
+            en: "14. High-level languages are easier because they use:",
+            ur: "اعلیٰ درجے کی زبانیں آسان ہیں کیونکہ وہ استعمال کرتی ہیں:",
+            options: ["Binary code", "English-like words", "Hardware instructions", "Signals"],
+            answer: 1
+        },
+        {
+            en: "15. Programming improves:",
+            ur: "پروگرامنگ میں بہتری:",
+            options: ["Drawing skills", "Problem-solving skills", "Singing skills", "Sports skills"],
+            answer: 1
+        },
+        {
+            en: "16. An algorithm is:",
+            ur: "ایک الگورتھم ہے:",
+            options: ["Hardware device", "Step-by-step instructions", "Operating system", "Web browser"],
+            answer: 1
+        },
+        {
+            en: "17. Which comes first in algorithm design?",
+            ur: "الگورتھم ڈیزائن میں سب سے پہلے کون سا آتا ہے؟",
+            options: ["Output", "Programming", "Understanding the problem", "Debugging"],
+            answer: 2
+        },
+        {
+            en: "18. The three main parts of an algorithm are:",
+            ur: "الگورتھم کے تین اہم حصے ہیں:",
+            options: ["Input, Process, Output", "Start, Stop, Exit", "Data, Program, Memory", "Logic, CPU, Hardware"],
+            answer: 0
+        },
+        {
+            en: "19. Which characteristic means an algorithm should end after some steps?",
+            ur: "کون سی خصوصیت کا مطلب ہے کہ ایک الگورتھم کو کچھ مراحل کے بعد ختم ہونا چاہیے؟",
+            options: ["Finite", "Accuracy", "Clarity", "Sequence"],
+            answer: 0
+        },
+        {
+            en: "20. A compiler translates:",
+            ur: "کمپائلر ترجمہ کرتا ہے:",
+            options: ["One line at a time", "Entire program at once", "Hardware signals", "Only variables"],
+            answer: 1
+        },
+        {
+            en: "21. An interpreter translates:",
+            ur: "انٹرپریٹر ترجمہ کرتا ہے:",
+            options: ["Whole program", "Binary only", "Line by line", "Hardware directly"],
+            answer: 2
+        },
+        {
+            en: "22. Python was created by:",
+            ur: "Python کی تحقیق کی گئی تھی (created by):",
+            options: ["Dennis Ritchie", "Guido van Rossum", "James Gosling", "Bill Gates"],
+            answer: 1
+        },
+        {
+            en: "23. Python was introduced in:",
+            ur: "Python کو متعارف کرایا گیا تھا:",
+            options: ["1985", "1991", "2000", "1998"],
+            answer: 1
+        },
+        {
+            en: "24. Python's name was inspired by:",
+            ur: "Python کا نام اس سے متاثر ہوا:",
+            options: ["A snake", "A movie", "A comedy show", "A book"],
+            answer: 2
+        },
+        {
+            en: "25. Which is an example of Python syntax?",
+            ur: "Python نحو کی ایک مثال کیا ہے؟",
+            options: ['cout<<"Hello";', 'print("Hello")', "WRITE Hello", "DISPLAY Hello"],
+            answer: 1
+        },
+        {
+            en: "26. Python code is considered:",
+            ur: "Python کوڈ سمجھا جاتا ہے:",
+            options: ["Complex", "Difficult", "Readable", "Hardware-based"],
+            answer: 2
+        },
+        {
+            en: "27. Machine language uses:",
+            ur: "مشینی زبان استعمال کرتی ہے:",
+            options: ["Letters", "Symbols", "Binary digits", "English words"],
+            answer: 2
+        },
+        {
+            en: "28. Which language gives direct access to hardware?",
+            ur: "کون سی زبان ہارڈ ویئر تک براہ راست رسائی دیتی ہے؟",
+            options: ["Assembly Language", "Python", "Java", "JavaScript"],
+            answer: 0
+        },
+        {
+            en: "29. Which language is commonly used for Android applications?",
+            ur: "اینڈرائیڈ ایپلی کیشنز کے لیے عام طور پر کون سی زبان استعمال ہوتی ہے؟",
+            options: ["Java", "Binary", "Machine Language", "Assembly"],
+            answer: 0
+        },
+        {
+            en: "30. Which language is used in AI according to the text?",
+            ur: "متن کے مطابق AI میں کون سی زبان استعمال ہوتی ہے؟",
+            options: ["Python", "Binary", "Machine Language", "Assembly"],
+            answer: 0
+        },
+        {
+            en: "31. Programs help make work:",
+            ur: "پروگرام کام کرنے میں مدد کرتے ہیں:",
+            options: ["Harder", "Slower", "Easier and faster", "Confusing"],
+            answer: 2
+        },
+        {
+            en: "32. A mistake in program logic can produce:",
+            ur: "پروگرام منطق میں غلطی پیدا کر سکتی ہے:",
+            options: ["Correct output", "Wrong result", "Better performance", "Faster speed"],
+            answer: 1
+        },
+        {
+            en: "33. Which language requires fewer lines of code?",
+            ur: "کس زبان کو کوڈ کی کم لائنوں کی ضرورت ہے؟",
+            options: ["Machine Language", "Python", "Assembly", "Binary"],
+            answer: 1
+        },
+        {
+            en: "34. The CPU executes:",
+            ur: "CPU عمل کرتا ہے:",
+            options: ["Binary instructions", "Images", "Videos", "Browsers"],
+            answer: 0
+        },
+        {
+            en: "35. Which language is most suitable for beginners?",
+            ur: "ابتدائیوں کے لیے کون سی زبان زیادہ موزوں ہے؟",
+            options: ["Machine Language", "Assembly Language", "Python", "Binary"],
+            answer: 2
+        },
+        {
+            en: "36. Which of the following is used for web development?",
+            ur: "مندرجہ ذیل میں سے کون سی ویب ڈویلپمنٹ کے لیے استعمال ہوتی ہے؟",
+            options: ["Python", "Binary", "Machine Language", "Assembly"],
+            answer: 0
+        },
+        {
+            en: "37. Debugging means:",
+            ur: "ڈیبگنگ کا مطلب ہے:",
+            options: ["Creating hardware", "Finding and fixing errors", "Installing software", "Deleting files"],
+            answer: 1
+        },
+        {
+            en: "38. High-level languages increase:",
+            ur: "اعلیٰ سطحی زبانیں میں اضافہ:",
+            options: ["Hardware cost", "Programmer productivity", "CPU size", "Memory usage"],
+            answer: 1
+        },
+        {
+            en: "39. Modern schools use Python because of:",
+            ur: "جدید اسکول Python استعمال کرتے ہیں کیونکہ:",
+            options: ["Difficult syntax", "Hardware dependence", "Simplicity", "Binary code"],
+            answer: 2
+        },
+        {
+            en: "40. Python is used for:",
+            ur: "Python استعمال ہوتا ہے:",
+            options: ["Artificial Intelligence", "Data Science", "Automation", "All of these"],
+            answer: 3
+        }
     ];
 
     let questions = [];
