@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Python Basics & Errors - MCQ Test (45 Questions)</title>
+    <title>Operating System (Functions & UI) - MCQ Test (17 Questions)</title>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;600&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         * {
@@ -14,7 +14,7 @@
 
         body {
             font-family: 'Poppins', sans-serif;
-            background: linear-gradient(135deg, #1e1b4b 0%, #4c1d95 50%, #7c3aed 100%);
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #2563eb 100%);
             min-height: 100vh;
             display: flex;
             justify-content: center;
@@ -35,7 +35,7 @@
         }
 
         .quiz-header {
-            background: #1e1b4b;
+            background: #0f172a;
             color: #fff;
             padding: 20px 25px;
             display: flex;
@@ -51,8 +51,8 @@
         }
 
         .badge {
-            background: #a78bfa;
-            color: #1e1b4b;
+            background: #60a5fa;
+            color: #0f172a;
             padding: 6px 14px;
             border-radius: 20px;
             font-size: 0.85rem;
@@ -68,7 +68,7 @@
         .progress-bar {
             height: 100%;
             width: 0%;
-            background: linear-gradient(90deg, #7c3aed, #10b981);
+            background: linear-gradient(90deg, #2563eb, #10b981);
             transition: width 0.3s ease;
         }
 
@@ -127,8 +127,8 @@
         }
 
         .option-btn:hover:not(:disabled) {
-            border-color: #7c3aed;
-            background: #f5f3ff;
+            border-color: #2563eb;
+            background: #eff6ff;
             transform: translateY(-1px);
         }
 
@@ -210,7 +210,7 @@
         }
 
         .btn-next {
-            background: #7c3aed;
+            background: #2563eb;
             color: #fff;
             border: none;
             padding: 12px 26px;
@@ -223,7 +223,7 @@
         }
 
         .btn-next:hover {
-            background: #6d28d9;
+            background: #1d4ed8;
         }
 
         /* Result Screen */
@@ -243,8 +243,8 @@
             width: 135px;
             height: 135px;
             border-radius: 50%;
-            background: #f5f3ff;
-            border: 6px solid #7c3aed;
+            background: #eff6ff;
+            border: 6px solid #2563eb;
             display: flex;
             flex-direction: column;
             justify-content: center;
@@ -255,7 +255,7 @@
         .score-circle span {
             font-size: 1.8rem;
             font-weight: 700;
-            color: #6d28d9;
+            color: #1d4ed8;
         }
 
         .score-circle small {
@@ -332,8 +332,8 @@
 
 <div class="quiz-container">
     <div class="quiz-header">
-        <h1>Python Basics & Errors - MCQ Test</h1>
-        <div class="badge" id="questionCounter">Question 1 / 45</div>
+        <h1>Operating System - Functions & UI Test</h1>
+        <div class="badge" id="questionCounter">Question 1 / 17</div>
     </div>
     <div class="progress-bar-container">
         <div class="progress-bar" id="progressBar"></div>
@@ -349,16 +349,16 @@
             <div class="feedback" id="feedbackBox"></div>
         </div>
         <div class="quiz-footer">
-            <span class="shuffle-note">🔀 45 Questions randomized every attempt</span>
+            <span class="shuffle-note">🔀 17 Questions randomized every attempt</span>
             <button class="btn-next" id="nextBtn" onclick="nextQuestion()">Next Question &rarr;</button>
         </div>
     </div>
 
     <!-- Result Area -->
     <div class="result-screen" id="resultArea">
-        <h2>Python Test Completed!</h2>
+        <h2>Operating System Test Completed!</h2>
         <div class="score-circle">
-            <span id="scoreText">0/45</span>
+            <span id="scoreText">0/17</span>
             <small id="percentText">0%</small>
         </div>
         <p class="result-msg" id="resultMessage"></p>
@@ -370,274 +370,191 @@
 <script>
     const originalQuestions = [
         {
-            en: "1. Python is a:",
-            ur: "Python ایک ہے:",
-            options: ["Low-level language", "Assembly language", "High-level language", "Machine language"],
-            answer: 2
-        },
-        {
-            en: "2. Python was designed to make programming:",
-            ur: "Python پروگرامنگ بنانے کے لیے ڈیزائن کیا گیا تھا:",
-            options: ["Difficult", "Complex", "Simple and readable", "Hardware-based"],
-            answer: 2
-        },
-        {
-            en: "3. Python instructions are close to:",
-            ur: "Python کی ہدایات اس کے قریب ہیں:",
-            options: ["Machine code", "Binary language", "English language", "Assembly language"],
-            answer: 2
-        },
-        {
-            en: "4. Python helps students focus more on:",
-            ur: "Python طلباء کو زیادہ توجہ مرکوز کرنے میں مدد کرتا ہے:",
-            options: ["Hardware design", "Problem-solving and logical thinking", "Networking", "Database management"],
+            en: "1. What is the main role of an operating system in a computer system?",
+            ur: "کمپیوٹر سسٹم میں آپریٹنگ سسٹم کا بنیادی کردار کیا ہے؟",
+            options: [
+                "To create hardware",
+                "To manage hardware and software resources",
+                "To design computer networks",
+                "To manufacture computer components"
+            ],
             answer: 1
         },
         {
-            en: "5. Before writing programs, users must:",
-            ur: "پروگرام لکھنے سے پہلے، صارفین کو:",
-            options: ["Install games", "Install Python software", "Install browsers", "Install drivers only"],
-            answer: 1
-        },
-        {
-            en: "6. Python code is executed by:",
-            ur: "Python کوڈ اس کے ذریعے عمل میں لایا جاتا ہے:",
-            options: ["Compiler", "Assembler", "Interpreter", "CPU directly"],
+            en: "2. The operating system acts as a ______ between the user and computer hardware.",
+            ur: "آپریٹنگ سسٹم صارف اور کمپیوٹر ہارڈ ویئر کے درمیان ایک ______ کا کام کرتا ہے۔",
+            options: [
+                "Compiler",
+                "Translator",
+                "Interface",
+                "Database"
+            ],
             answer: 2
         },
         {
-            en: "7. IDE stands for:",
-            ur: "IDE کا مطلب ہے:",
-            options: ["Internal Development Environment", "Integrated Development Environment", "Intelligent Data Editor", "Integrated Data Engine"],
-            answer: 1
-        },
-        {
-            en: "8. Which feature is provided by IDEs?",
-            ur: "IDEs کی طرف سے کون سی خصوصیات فراہم کی جاتی ہیں؟",
-            options: ["Syntax highlighting", "Debugging tools", "Project management", "All of these"],
+            en: "3. Which of the following is a function of an operating system?",
+            ur: "درج ذیل میں سے کون سا آپریٹنگ سسٹم کا فنکشن ہے؟",
+            options: [
+                "Memory management",
+                "Process management",
+                "File management",
+                "All of the above"
+            ],
             answer: 3
         },
         {
-            en: "9. Python can be downloaded from:",
-            ur: "Python کو یہاں سے ڈاؤن لوڈ کیا جا سکتا ہے:",
-            options: ["Social media", "Official website", "Games store", "Browser menu"],
+            en: "4. Memory management mainly deals with the management of:",
+            ur: "میموری مینجمنٹ بنیادی طور پر کس چیز کے انتظام سے متعلق ہے؟",
+            options: [
+                "CPU",
+                "RAM",
+                "Keyboard",
+                "Monitor"
+            ],
             answer: 1
         },
         {
-            en: "10. 'Add Python to PATH' helps:",
-            ur: "'PATH میں Python شامل کریں' مدد کرتا ہے:",
-            options: ["Increase memory", "Delete files", "Recognize Python commands", "Install hardware"],
+            en: "5. When a program is running on a computer, it is called a:",
+            ur: "جب کوئی پروگرام کمپیوٹر پر چل رہا ہو تو اسے کیا کہا جاتا ہے؟",
+            options: [
+                "File",
+                "Folder",
+                "Process",
+                "Document"
+            ],
             answer: 2
         },
         {
-            en: "11. Installation verification is done using:",
-            ur: "انسٹالیشن کی تصدیق اس کا استعمال کر کے ہوتی ہے:",
-            options: ["Paint", "Command Prompt", "Calculator", "Browser"],
-            answer: 1
-        },
-        {
-            en: "12. IDLE stands for:",
-            ur: "IDLE کا مطلب ہے:",
-            options: ["Integrated Development and Learning Environment", "Internal Data Learning Environment", "Internet Development Learning Environment", "Integrated Device Learning Environment"],
+            en: "6. The operating system decides which process should use the CPU through:",
+            ur: "آپریٹنگ سسٹم یہ فیصلہ کرتا ہے کہ CPU کون سا پروسیس استعمال کرے گا، یہ عمل کہلاتا ہے:",
+            options: [
+                "Scheduling",
+                "Formatting",
+                "Editing",
+                "Copying"
+            ],
             answer: 0
         },
         {
-            en: "13. Python files are saved with extension:",
-            ur: "Python کی فائلیں ایکسٹینشن کے ساتھ محفوظ کی جاتی ہیں:",
-            options: [".exe", ".html", ".py", ".txt"],
-            answer: 2
-        },
-        {
-            en: "14. Hello World program displays:",
-            ur: "ہیلو ورلڈ پروگرام دکھاتا ہے:",
-            options: ["Input", "A message on screen", "Error message", "File path"],
-            answer: 1
-        },
-        {
-            en: "15. Which command displays output in Python?",
-            ur: "Python میں کون سی کمانڈ آؤٹ پٹ دکھاتی ہے؟",
-            options: ["show()", "display()", "print()", "output()"],
-            answer: 2
-        },
-        {
-            en: "16. Which command takes user input?",
-            ur: "کون سی کمانڈ صارف کا ان پٹ لیتی ہے؟",
-            options: ["enter()", "input()", "user()", "take()"],
-            answer: 1
-        },
-        {
-            en: "17. Python is used in:",
-            ur: "Python استعمال کیا جاتا ہے:",
-            options: ["Web development", "AI", "Data analysis", "All of these"],
-            answer: 3
-        },
-        {
-            en: "18. Anatomy of a Python program means:",
-            ur: "Python پروگرام کی اناٹومی کا مطلب ہے:",
-            options: ["Hardware structure", "Program structure and organization", "Operating system", "Database design"],
-            answer: 1
-        },
-        {
-            en: "19. Comments are ignored by:",
-            ur: "تبصرے کو نظر انداز کیا جاتا ہے:",
-            options: ["User", "Programmer", "Python interpreter", "Keyboard"],
-            answer: 2
-        },
-        {
-            en: "20. Single-line comments begin with:",
-            ur: "سنگل لائن تبصرے اس سے شروع ہوتے ہیں:",
-            options: ["@", "$", "#", "&"],
-            answer: 2
-        },
-        {
-            en: "21. Variables are used to:",
-            ur: "ویری ایبلز کو استعمال کیا جاتا ہے:",
-            options: ["Store data", "Delete files", "Run hardware", "Install software"],
+            en: "7. Resource management in an operating system deals with:",
+            ur: "آپریٹنگ سسٹم میں ریسورس مینجمنٹ کس چیز سے متعلق ہے؟",
+            options: [
+                "Managing system hardware resources",
+                "Writing programs",
+                "Installing games",
+                "Designing software"
+            ],
             answer: 0
         },
         {
-            en: "22. Python determines variable type:",
-            ur: "Python ویری ایبل کی قسم کا تعین کرتا ہے:",
-            options: ["Automatically", "Manually", "Through hardware", "Through BIOS"],
+            en: "8. Organizing and controlling files stored on storage devices is called:",
+            ur: "اسٹوریج ڈیوائسز میں محفوظ فائلوں کو منظم اور کنٹرول کرنا کہلاتا ہے:",
+            options: [
+                "File management",
+                "Process management",
+                "Resource allocation",
+                "System compilation"
+            ],
             answer: 0
         },
         {
-            en: "23. Statements tell the computer:",
-            ur: "اسٹیٹمنٹ کمپیوٹر کو بتاتے ہیں:",
-            options: ["What to do", "What to buy", "What to print only", "What to install"],
+            en: "9. Which of the following helps protect a computer system from unauthorized access?",
+            ur: "درج ذیل میں سے کون کمپیوٹر سسٹم کو غیر مجاز رسائی سے محفوظ رکھتا ہے؟",
+            options: [
+                "Security",
+                "Resource allocation",
+                "File editing",
+                "Process scheduling"
+            ],
             answer: 0
         },
         {
-            en: "24. Arithmetic operators perform:",
-            ur: "ریاضی کے آپریٹرز انجام دیتے ہیں:",
-            options: ["Input operations", "Mathematical calculations", "Storage tasks", "Comments"],
+            en: "10. A situation where two or more processes wait for each other to release resources is called:",
+            ur: "وہ صورتحال جب دو یا زیادہ پروسیس ایک دوسرے کے وسائل چھوڑنے کا انتظار کر رہی ہوں کہلاتی ہے:",
+            options: [
+                "Conflict",
+                "Deadlock",
+                "Overload",
+                "Shutdown"
+            ],
             answer: 1
         },
         {
-            en: "25. A function is:",
-            ur: "ایک فنکشن ہے:",
-            options: ["Hardware device", "Reusable block of code", "Error message", "Data type"],
-            answer: 1
-        },
-        {
-            en: "26. Input statements make programs:",
-            ur: "ان پٹ بیانات پروگرام بناتے ہیں:",
-            options: ["Slower", "Interactive", "Hardware dependent", "Static"],
-            answer: 1
-        },
-        {
-            en: "27. Python uses ______ to define blocks of code.",
-            ur: "Python کوڈ کے بلاکس کی وضاحت کے لیے ______ استعمال کرتا ہے۔",
-            options: ["Brackets", "Braces", "Indentation", "Symbols"],
+            en: "11. Deadlock prevention ensures that:",
+            ur: "ڈیڈ لاک کی روک تھام اس بات کو یقینی بناتی ہے کہ:",
+            options: [
+                "Programs stop running",
+                "Resources are blocked permanently",
+                "Processes do not wait indefinitely for resources",
+                "Hardware is removed"
+            ],
             answer: 2
         },
         {
-            en: "28. Incorrect indentation causes:",
-            ur: "غلط انڈینٹیشن اسباب:",
-            options: ["Better output", "Program errors", "Fast execution", "Extra memory"],
+            en: "12. The user interface helps users to:",
+            ur: "یوزر انٹرفیس صارفین کو کیا کرنے میں مدد دیتا ہے؟",
+            options: [
+                "Design hardware",
+                "Communicate with the computer",
+                "Build applications",
+                "Repair computers"
+            ],
             answer: 1
         },
         {
-            en: "29. Meaningful variable names improve:",
-            ur: "معنی خیز ویری ایبل ناموں میں بہتری:",
-            options: ["Readability", "Hardware speed", "Memory size", "Internet speed"],
-            answer: 0
-        },
-        {
-            en: "30. Comments improve:",
-            ur: "تبصرے میں بہتری:",
-            options: ["Readability", "CPU speed", "Hardware performance", "Storage space"],
-            answer: 0
-        },
-        {
-            en: "31. Spacing helps improve:",
-            ur: "اسپیسنگ بنانے میں مدد کرتا ہے:",
-            options: ["Appearance and readability", "Processor speed", "Internet connection", "Hardware control"],
-            answer: 0
-        },
-        {
-            en: "32. Programming errors are:",
-            ur: "پروگرامنگ کی غلطیاں ہیں:",
-            options: ["Hardware failures", "Mistakes in code", "Operating systems", "Input devices"],
+            en: "13. The early type of user interface where commands were typed is called:",
+            ur: "ابتدائی قسم کا یوزر انٹرفیس جس میں کمانڈز ٹائپ کی جاتی تھیں کہلاتا ہے:",
+            options: [
+                "GUI",
+                "CLI",
+                "API",
+                "UIX"
+            ],
             answer: 1
         },
         {
-            en: "33. Syntax errors occur when:",
-            ur: "سنٹیکس غلطیاں اس وقت ہوتی ہیں جب:",
-            options: ["Logic is wrong", "Rules of language are broken", "Program runs correctly", "Data is stored"],
+            en: "14. GUI stands for:",
+            ur: "GUI کا مکمل نام کیا ہے؟",
+            options: [
+                "General User Interface",
+                "Graphical User Interface",
+                "Global User Interface",
+                "Graphic Utility Interface"
+            ],
             answer: 1
         },
         {
-            en: "34. Missing quotation marks create:",
-            ur: "غائب کوٹیشن مارکس بناتے ہیں:",
-            options: ["Runtime error", "Syntax error", "Logical error", "Hardware error"],
+            en: "15. Icons, windows, and menus are elements of:",
+            ur: "آئیکنز، ونڈوز اور مینیوز کس کے عناصر ہیں؟",
+            options: [
+                "CLI",
+                "GUI",
+                "Hardware",
+                "Compiler"
+            ],
             answer: 1
         },
         {
-            en: "35. Missing a colon after if condition causes:",
-            ur: "if کنڈیشن کے بعد colon غائب ہونے کے بعد اس کی وجہ بنتی ہے:",
-            options: ["Runtime error", "Syntax error", "Logical error", "System error"],
-            answer: 1
-        },
-        {
-            en: "36. Runtime errors occur during:",
-            ur: "رن ٹائم غلطیاں اس دوران ہوتی ہیں:",
-            options: ["Installation", "Execution", "Downloading", "Compilation only"],
-            answer: 1
-        },
-        {
-            en: "37. Division by zero produces:",
-            ur: "صفر کی تقسیم سے پیدا ہوتا ہے:",
-            options: ["Syntax error", "Runtime error", "Logical error", "Spelling error"],
-            answer: 1
-        },
-        {
-            en: "38. Using an undefined variable causes:",
-            ur: "غیر متعینہ ویری ایبل استعمال کا سبب:",
-            options: ["Syntax error", "Runtime error", "Logic error", "Memory error"],
-            answer: 1
-        },
-        {
-            en: "39. Logical errors are difficult because:",
-            ur: "منطقی غلطیاں مشکل ہیں کیونکہ:",
-            options: ["Program does not run", "Program crashes immediately", "Program runs but output is wrong", "Hardware fails"],
+            en: "16. Touch-based interfaces are commonly used in:",
+            ur: "ٹچ بیسڈ انٹرفیس زیادہ تر کہاں استعمال ہوتے ہیں؟",
+            options: [
+                "Desktop computers",
+                "Servers",
+                "Smartphones and tablets",
+                "Printers"
+            ],
             answer: 2
         },
         {
-            en: "40. A logical error is related to:",
-            ur: "منطقی غلطی اس سے متعلق ہے:",
-            options: ["Wrong thinking or logic", "Missing brackets", "Missing quotation marks", "Missing installation"],
+            en: "17. An example of an operating system that provides a graphical user interface is:",
+            ur: "گرافیکل یوزر انٹرفیس فراہم کرنے والے آپریٹنگ سسٹم کی مثال ہے:",
+            options: [
+                "Microsoft Windows",
+                "Printer Driver",
+                "Antivirus",
+                "Spreadsheet"
+            ],
             answer: 0
-        },
-        {
-            en: "41. Which error does not show an error message?",
-            ur: "کس غلطی کا پیغام نہیں دکھاتی ہے؟",
-            options: ["Syntax error", "Runtime error", "Logical error", "Installation error"],
-            answer: 2
-        },
-        {
-            en: "42. Wrong formula for rectangle area is an example of:",
-            ur: "مستطیل کے رقبے کے لیے غلط فارمولا اس کی ایک مثال ہے:",
-            options: ["Syntax error", "Runtime error", "Logical error", "Hardware error"],
-            answer: 2
-        },
-        {
-            en: "43. VS Code highlights errors using:",
-            ur: "VS کوڈ غلطیوں کو نمایاں کرتا ہے:",
-            options: ["Green lines", "Blue lines", "Red lines", "Black lines"],
-            answer: 2
-        },
-        {
-            en: "44. Python is popular because of:",
-            ur: "Python مقبول ہے کیونکہ:",
-            options: ["Simple syntax", "Readability", "Powerful features", "All of these"],
-            answer: 3
-        },
-        {
-            en: "45. Which of the following is true about Python comments?",
-            ur: "Python تبصروں کے بارے میں درج ذیل میں سے کون سا درست ہے؟",
-            options: ["They execute with code", "They are ignored by interpreter", "They cause syntax errors", "They change output"],
-            answer: 1
         }
     ];
 
