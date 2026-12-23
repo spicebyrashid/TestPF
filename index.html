@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Network Topology - MCQ Test (40 Questions)</title>
+    <title>Python Basics & Errors - MCQ Test (45 Questions)</title>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;600&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         * {
@@ -14,7 +14,7 @@
 
         body {
             font-family: 'Poppins', sans-serif;
-            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #0284c7 100%);
+            background: linear-gradient(135deg, #1e1b4b 0%, #4c1d95 50%, #7c3aed 100%);
             min-height: 100vh;
             display: flex;
             justify-content: center;
@@ -35,7 +35,7 @@
         }
 
         .quiz-header {
-            background: #0f172a;
+            background: #1e1b4b;
             color: #fff;
             padding: 20px 25px;
             display: flex;
@@ -51,8 +51,8 @@
         }
 
         .badge {
-            background: #38bdf8;
-            color: #0f172a;
+            background: #a78bfa;
+            color: #1e1b4b;
             padding: 6px 14px;
             border-radius: 20px;
             font-size: 0.85rem;
@@ -68,7 +68,7 @@
         .progress-bar {
             height: 100%;
             width: 0%;
-            background: linear-gradient(90deg, #0284c7, #10b981);
+            background: linear-gradient(90deg, #7c3aed, #10b981);
             transition: width 0.3s ease;
         }
 
@@ -127,8 +127,8 @@
         }
 
         .option-btn:hover:not(:disabled) {
-            border-color: #0284c7;
-            background: #f0f9ff;
+            border-color: #7c3aed;
+            background: #f5f3ff;
             transform: translateY(-1px);
         }
 
@@ -210,7 +210,7 @@
         }
 
         .btn-next {
-            background: #0284c7;
+            background: #7c3aed;
             color: #fff;
             border: none;
             padding: 12px 26px;
@@ -223,7 +223,7 @@
         }
 
         .btn-next:hover {
-            background: #0369a1;
+            background: #6d28d9;
         }
 
         /* Result Screen */
@@ -243,8 +243,8 @@
             width: 135px;
             height: 135px;
             border-radius: 50%;
-            background: #f0f9ff;
-            border: 6px solid #0284c7;
+            background: #f5f3ff;
+            border: 6px solid #7c3aed;
             display: flex;
             flex-direction: column;
             justify-content: center;
@@ -255,7 +255,7 @@
         .score-circle span {
             font-size: 1.8rem;
             font-weight: 700;
-            color: #0369a1;
+            color: #6d28d9;
         }
 
         .score-circle small {
@@ -332,8 +332,8 @@
 
 <div class="quiz-container">
     <div class="quiz-header">
-        <h1>Network Topology - MCQ Test</h1>
-        <div class="badge" id="questionCounter">Question 1 / 40</div>
+        <h1>Python Basics & Errors - MCQ Test</h1>
+        <div class="badge" id="questionCounter">Question 1 / 45</div>
     </div>
     <div class="progress-bar-container">
         <div class="progress-bar" id="progressBar"></div>
@@ -349,16 +349,16 @@
             <div class="feedback" id="feedbackBox"></div>
         </div>
         <div class="quiz-footer">
-            <span class="shuffle-note">🔀 40 Questions randomized every attempt</span>
+            <span class="shuffle-note">🔀 45 Questions randomized every attempt</span>
             <button class="btn-next" id="nextBtn" onclick="nextQuestion()">Next Question &rarr;</button>
         </div>
     </div>
 
     <!-- Result Area -->
     <div class="result-screen" id="resultArea">
-        <h2>Network Topology Test Completed!</h2>
+        <h2>Python Test Completed!</h2>
         <div class="score-circle">
-            <span id="scoreText">0/40</span>
+            <span id="scoreText">0/45</span>
             <small id="percentText">0%</small>
         </div>
         <p class="result-msg" id="resultMessage"></p>
@@ -370,244 +370,274 @@
 <script>
     const originalQuestions = [
         {
-            en: "1. What is Network Topology?",
-            ur: "نیٹ ورک ٹوپولوجی کیا ہے؟",
-            options: ["Type of software", "Layout of network devices", "Internet speed", "Antivirus system"],
-            answer: 1
-        },
-        {
-            en: "2. Network topology describes:",
-            ur: "نیٹ ورک ٹوپولوجی بیان کرتی ہے:",
-            options: ["Device arrangement and data flow", "Only cables", "Only routers", "Only speed"],
-            answer: 0
-        },
-        {
-            en: "3. Physical topology refers to:",
-            ur: "فزیکل ٹوپولوجی سے مراد ہے:",
-            options: ["Data path", "Logical route", "Actual layout of devices and cables", "Internet protocol"],
+            en: "1. Python is a:",
+            ur: "Python ایک ہے:",
+            options: ["Low-level language", "Assembly language", "High-level language", "Machine language"],
             answer: 2
         },
         {
-            en: "4. Logical topology refers to:",
-            ur: "لاجیکل ٹوپولوجی سے مراد ہے:",
-            options: ["Cable type", "Device color", "Hardware cost", "Path data takes in a network"],
+            en: "2. Python was designed to make programming:",
+            ur: "Python پروگرامنگ بنانے کے لیے ڈیزائن کیا گیا تھا:",
+            options: ["Difficult", "Complex", "Simple and readable", "Hardware-based"],
+            answer: 2
+        },
+        {
+            en: "3. Python instructions are close to:",
+            ur: "Python کی ہدایات اس کے قریب ہیں:",
+            options: ["Machine code", "Binary language", "English language", "Assembly language"],
+            answer: 2
+        },
+        {
+            en: "4. Python helps students focus more on:",
+            ur: "Python طلباء کو زیادہ توجہ مرکوز کرنے میں مدد کرتا ہے:",
+            options: ["Hardware design", "Problem-solving and logical thinking", "Networking", "Database management"],
+            answer: 1
+        },
+        {
+            en: "5. Before writing programs, users must:",
+            ur: "پروگرام لکھنے سے پہلے، صارفین کو:",
+            options: ["Install games", "Install Python software", "Install browsers", "Install drivers only"],
+            answer: 1
+        },
+        {
+            en: "6. Python code is executed by:",
+            ur: "Python کوڈ اس کے ذریعے عمل میں لایا جاتا ہے:",
+            options: ["Compiler", "Assembler", "Interpreter", "CPU directly"],
+            answer: 2
+        },
+        {
+            en: "7. IDE stands for:",
+            ur: "IDE کا مطلب ہے:",
+            options: ["Internal Development Environment", "Integrated Development Environment", "Intelligent Data Editor", "Integrated Data Engine"],
+            answer: 1
+        },
+        {
+            en: "8. Which feature is provided by IDEs?",
+            ur: "IDEs کی طرف سے کون سی خصوصیات فراہم کی جاتی ہیں؟",
+            options: ["Syntax highlighting", "Debugging tools", "Project management", "All of these"],
             answer: 3
         },
         {
-            en: "5. Devices in a network include:",
-            ur: "نیٹ ورک میں شامل ڈیوائسز ہیں:",
-            options: ["Only computers", "Only printers", "Computers, servers, switches, printers", "Only mobiles"],
-            answer: 2
-        },
-        {
-            en: "6. Wired topology uses:",
-            ur: "وائرڈ ٹوپولوجی میں استعمال ہوتا ہے:",
-            options: ["Physical cables", "Bluetooth", "Wireless signals", "Satellite waves"],
-            answer: 0
-        },
-        {
-            en: "7. Wireless topology uses:",
-            ur: "وائرلیس ٹوپولوجی میں استعمال ہوتا ہے:",
-            options: ["USB cables", "Copper wires", "Radio waves and signals", "Fiber cables"],
-            answer: 2
-        },
-        {
-            en: "8. Transmission medium in wired networks is:",
-            ur: "وائرڈ نیٹ ورک کا ٹرانسمیشن میڈیم ہوتا ہے:",
-            options: ["Air", "Space", "Cables (fiber, copper)", "Bluetooth"],
-            answer: 2
-        },
-        {
-            en: "9. Transmission medium in wireless networks is:",
-            ur: "وائرلیس نیٹ ورک کا میڈیم ہوتا ہے:",
-            options: ["Fiber optic", "Air (radio waves)", "Copper wire", "Ethernet cable"],
+            en: "9. Python can be downloaded from:",
+            ur: "Python کو یہاں سے ڈاؤن لوڈ کیا جا سکتا ہے:",
+            options: ["Social media", "Official website", "Games store", "Browser menu"],
             answer: 1
         },
         {
-            en: "10. Wired networks are generally:",
-            ur: "وائرڈ نیٹ ورک عام طور پر ہوتے ہیں:",
-            options: ["Faster and more consistent", "Unstable", "Slower", "Offline"],
-            answer: 0
-        },
-        {
-            en: "11. Wireless networks are usually:",
-            ur: "وائرلیس نیٹ ورک عام طور پر ہوتے ہیں:",
-            options: ["Faster than wired", "Same speed", "Slower than wired", "Cable based"],
+            en: "10. 'Add Python to PATH' helps:",
+            ur: "'PATH میں Python شامل کریں' مدد کرتا ہے:",
+            options: ["Increase memory", "Delete files", "Recognize Python commands", "Install hardware"],
             answer: 2
         },
         {
-            en: "12. Wired networks are more:",
-            ur: "وائرڈ نیٹ ورک زیادہ ہوتے ہیں:",
-            options: ["Expensive always", "Secure", "Weak", "Wireless"],
+            en: "11. Installation verification is done using:",
+            ur: "انسٹالیشن کی تصدیق اس کا استعمال کر کے ہوتی ہے:",
+            options: ["Paint", "Command Prompt", "Calculator", "Browser"],
             answer: 1
         },
         {
-            en: "13. Wireless networks are:",
-            ur: "وائرلیس نیٹ ورک ہوتے ہیں:",
-            options: ["Fully secure", "More secure than wired", "Cable protected", "Less secure"],
+            en: "12. IDLE stands for:",
+            ur: "IDLE کا مطلب ہے:",
+            options: ["Integrated Development and Learning Environment", "Internal Data Learning Environment", "Internet Development Learning Environment", "Integrated Device Learning Environment"],
+            answer: 0
+        },
+        {
+            en: "13. Python files are saved with extension:",
+            ur: "Python کی فائلیں ایکسٹینشن کے ساتھ محفوظ کی جاتی ہیں:",
+            options: [".exe", ".html", ".py", ".txt"],
+            answer: 2
+        },
+        {
+            en: "14. Hello World program displays:",
+            ur: "ہیلو ورلڈ پروگرام دکھاتا ہے:",
+            options: ["Input", "A message on screen", "Error message", "File path"],
+            answer: 1
+        },
+        {
+            en: "15. Which command displays output in Python?",
+            ur: "Python میں کون سی کمانڈ آؤٹ پٹ دکھاتی ہے؟",
+            options: ["show()", "display()", "print()", "output()"],
+            answer: 2
+        },
+        {
+            en: "16. Which command takes user input?",
+            ur: "کون سی کمانڈ صارف کا ان پٹ لیتی ہے؟",
+            options: ["enter()", "input()", "user()", "take()"],
+            answer: 1
+        },
+        {
+            en: "17. Python is used in:",
+            ur: "Python استعمال کیا جاتا ہے:",
+            options: ["Web development", "AI", "Data analysis", "All of these"],
             answer: 3
         },
         {
-            en: "14. Installation of wired networks is:",
-            ur: "وائرڈ نیٹ ورک کی انسٹالیشن ہوتی ہے:",
-            options: ["Difficult and time-consuming", "Instant", "Easy", "Wireless"],
-            answer: 0
-        },
-        {
-            en: "15. Installation of wireless networks is:",
-            ur: "وائرلیس نیٹ ورک کی انسٹالیشن ہوتی ہے:",
-            options: ["Hard", "Complex", "Easy and quick", "Impossible"],
-            answer: 2
-        },
-        {
-            en: "16. Bus topology uses:",
-            ur: "بس ٹوپولوجی میں استعمال ہوتا ہے:",
-            options: ["Backbone cable", "Router", "Switch", "Satellite"],
-            answer: 0
-        },
-        {
-            en: "17. In Bus topology, data travels in:",
-            ur: "بس ٹوپولوجی میں ڈیٹا فلو ہوتا ہے:",
-            options: ["One direction only", "Circular path", "Random paths", "Both directions along backbone"],
-            answer: 3
-        },
-        {
-            en: "18. Bus topology is:",
-            ur: "بس ٹوپولوجی ہوتی ہے:",
-            options: ["Expensive", "Complex", "Cheap and simple", "Wireless"],
-            answer: 2
-        },
-        {
-            en: "19. Main disadvantage of Bus topology is:",
-            ur: "بس ٹوپولوجی کا بڑا نقصان ہے:",
-            options: ["Failure of backbone affects whole network", "Security", "High speed", "Easy setup"],
-            answer: 0
-        },
-        {
-            en: "20. Star topology uses:",
-            ur: "سٹار ٹوپولوجی میں استعمال ہوتا ہے:",
-            options: ["Backbone", "Central device (hub/switch)", "Ring", "Satellite"],
+            en: "18. Anatomy of a Python program means:",
+            ur: "Python پروگرام کی اناٹومی کا مطلب ہے:",
+            options: ["Hardware structure", "Program structure and organization", "Operating system", "Database design"],
             answer: 1
         },
         {
-            en: "21. Star topology is most used in:",
-            ur: "سٹار ٹوپولوجی زیادہ استعمال ہوتی ہے:",
-            options: ["Old networks", "Homes and offices", "Military only", "Space systems"],
+            en: "19. Comments are ignored by:",
+            ur: "تبصرے کو نظر انداز کیا جاتا ہے:",
+            options: ["User", "Programmer", "Python interpreter", "Keyboard"],
+            answer: 2
+        },
+        {
+            en: "20. Single-line comments begin with:",
+            ur: "سنگل لائن تبصرے اس سے شروع ہوتے ہیں:",
+            options: ["@", "$", "#", "&"],
+            answer: 2
+        },
+        {
+            en: "21. Variables are used to:",
+            ur: "ویری ایبلز کو استعمال کیا جاتا ہے:",
+            options: ["Store data", "Delete files", "Run hardware", "Install software"],
+            answer: 0
+        },
+        {
+            en: "22. Python determines variable type:",
+            ur: "Python ویری ایبل کی قسم کا تعین کرتا ہے:",
+            options: ["Automatically", "Manually", "Through hardware", "Through BIOS"],
+            answer: 0
+        },
+        {
+            en: "23. Statements tell the computer:",
+            ur: "اسٹیٹمنٹ کمپیوٹر کو بتاتے ہیں:",
+            options: ["What to do", "What to buy", "What to print only", "What to install"],
+            answer: 0
+        },
+        {
+            en: "24. Arithmetic operators perform:",
+            ur: "ریاضی کے آپریٹرز انجام دیتے ہیں:",
+            options: ["Input operations", "Mathematical calculations", "Storage tasks", "Comments"],
             answer: 1
         },
         {
-            en: "22. In Star topology, if one device fails:",
-            ur: "سٹار ٹوپولوجی میں اگر ایک ڈیوائس خراب ہو جائے تو:",
-            options: ["Entire network fails", "All stop", "Others continue working", "Internet stops"],
-            answer: 2
-        },
-        {
-            en: "23. Main disadvantage of Star topology is:",
-            ur: "سٹار ٹوپولوجی کا نقصان ہے:",
-            options: ["Failure of central device stops network", "Fast", "Cheap", "Wireless issue"],
-            answer: 0
-        },
-        {
-            en: "24. Ring topology forms a:",
-            ur: "رِنگ ٹوپولوجی بناتی ہے:",
-            options: ["Star", "Closed loop", "Line", "Tree"],
+            en: "25. A function is:",
+            ur: "ایک فنکشن ہے:",
+            options: ["Hardware device", "Reusable block of code", "Error message", "Data type"],
             answer: 1
         },
         {
-            en: "25. Data in ring topology moves in:",
-            ur: "رِنگ ٹوپولوجی میں ڈیٹا چلتا ہے:",
-            options: ["Random direction", "Both directions", "No direction", "One direction only"],
-            answer: 3
-        },
-        {
-            en: "26. Ring topology is:",
-            ur: "رِنگ ٹوپولوجی ہے:",
-            options: ["Rarely used now", "Fastest", "Modern", "Wireless"],
-            answer: 0
-        },
-        {
-            en: "27. Mesh topology means:",
-            ur: "میش ٹوپولوجی کا مطلب ہے:",
-            options: ["One connection", "No connection", "Every device connected to every other device", "Wireless only"],
-            answer: 2
-        },
-        {
-            en: "28. Full mesh means:",
-            ur: "فل میش کا مطلب ہے:",
-            options: ["All devices connected to all others", "One link only", "Partial connections", "No connection"],
-            answer: 0
-        },
-        {
-            en: "29. Mesh topology is:",
-            ur: "میش ٹوپولوجی بہت زیادہ ہوتی ہے:",
-            options: ["Cheapest", "Very expensive", "Weak", "Simple"],
+            en: "26. Input statements make programs:",
+            ur: "ان پٹ بیانات پروگرام بناتے ہیں:",
+            options: ["Slower", "Interactive", "Hardware dependent", "Static"],
             answer: 1
         },
         {
-            en: "30. Mesh topology is highly:",
-            ur: "میش ٹوپولوجی بہت ہوتی ہے:",
-            options: ["Unstable", "Slow", "Reliable", "Offline"],
+            en: "27. Python uses ______ to define blocks of code.",
+            ur: "Python کوڈ کے بلاکس کی وضاحت کے لیے ______ استعمال کرتا ہے۔",
+            options: ["Brackets", "Braces", "Indentation", "Symbols"],
             answer: 2
         },
         {
-            en: "31. Hybrid topology is:",
-            ur: "ہائبرڈ ٹوپولوجی ہے:",
-            options: ["Single topology", "Wireless only", "Combination of two or more topologies", "Bus only"],
-            answer: 2
-        },
-        {
-            en: "32. Hybrid topology is used in:",
-            ur: "ہائبرڈ ٹوپولوجی استعمال ہوتی ہے:",
-            options: ["Small homes", "Mobile phones", "Large organizations", "Only laptops"],
-            answer: 2
-        },
-        {
-            en: "33. Wi-Fi topology is similar to:",
-            ur: "وائی فائی ٹوپولوجی ملتی جلتی ہے:",
-            options: ["Bus", "Mesh", "Ring", "Star topology"],
-            answer: 3
-        },
-        {
-            en: "34. Wi-Fi connects through:",
-            ur: "وائی فائی کنیکٹ ہوتا ہے:",
-            options: ["Backbone cable", "Switch only", "Satellite only", "Router or Access Point"],
-            answer: 3
-        },
-        {
-            en: "35. Ad-hoc mode means:",
-            ur: "ایڈ ہاک موڈ کا مطلب ہے:",
-            options: ["Central router", "Cable network", "Devices connect directly to each other", "Fiber network"],
-            answer: 2
-        },
-        {
-            en: "36. Infrastructure mode uses:",
-            ur: "انفراسٹرکچر موڈ میں استعمال ہوتا ہے:",
-            options: ["Central router/access point", "No device", "Direct connection", "Bluetooth only"],
-            answer: 0
-        },
-        {
-            en: "37. Satellite topology is used for:",
-            ur: "سیٹلائٹ ٹوپولوجی کے لیے استعمال ہوتی ہے:",
-            options: ["LAN networks", "Bluetooth", "USB transfer", "Global communication"],
-            answer: 3
-        },
-        {
-            en: "38. Satellite communication includes:",
-            ur: "سیٹلائٹ کمیونیکیشن میں شامل ہوتی ہے:",
-            options: ["Upload only", "Download only", "Uplink and Downlink", "Offline mode"],
-            answer: 2
-        },
-        {
-            en: "39. Radio wave networks require:",
-            ur: "ریڈیو ویو نیٹ ورک ضروری ہے:",
-            options: ["No signal", "Clear line of sight", "Fiber cable", "USB"],
+            en: "28. Incorrect indentation causes:",
+            ur: "غلط انڈینٹیشن اسباب:",
+            options: ["Better output", "Program errors", "Fast execution", "Extra memory"],
             answer: 1
         },
         {
-            en: "40. Wireless topology has advantage of:",
-            ur: "وائرلیس ٹوپولوجی کا فائدہ ہے:",
-            options: ["High mobility", "No signals", "No mobility", "No communication"],
+            en: "29. Meaningful variable names improve:",
+            ur: "معنی خیز ویری ایبل ناموں میں بہتری:",
+            options: ["Readability", "Hardware speed", "Memory size", "Internet speed"],
             answer: 0
+        },
+        {
+            en: "30. Comments improve:",
+            ur: "تبصرے میں بہتری:",
+            options: ["Readability", "CPU speed", "Hardware performance", "Storage space"],
+            answer: 0
+        },
+        {
+            en: "31. Spacing helps improve:",
+            ur: "اسپیسنگ بنانے میں مدد کرتا ہے:",
+            options: ["Appearance and readability", "Processor speed", "Internet connection", "Hardware control"],
+            answer: 0
+        },
+        {
+            en: "32. Programming errors are:",
+            ur: "پروگرامنگ کی غلطیاں ہیں:",
+            options: ["Hardware failures", "Mistakes in code", "Operating systems", "Input devices"],
+            answer: 1
+        },
+        {
+            en: "33. Syntax errors occur when:",
+            ur: "سنٹیکس غلطیاں اس وقت ہوتی ہیں جب:",
+            options: ["Logic is wrong", "Rules of language are broken", "Program runs correctly", "Data is stored"],
+            answer: 1
+        },
+        {
+            en: "34. Missing quotation marks create:",
+            ur: "غائب کوٹیشن مارکس بناتے ہیں:",
+            options: ["Runtime error", "Syntax error", "Logical error", "Hardware error"],
+            answer: 1
+        },
+        {
+            en: "35. Missing a colon after if condition causes:",
+            ur: "if کنڈیشن کے بعد colon غائب ہونے کے بعد اس کی وجہ بنتی ہے:",
+            options: ["Runtime error", "Syntax error", "Logical error", "System error"],
+            answer: 1
+        },
+        {
+            en: "36. Runtime errors occur during:",
+            ur: "رن ٹائم غلطیاں اس دوران ہوتی ہیں:",
+            options: ["Installation", "Execution", "Downloading", "Compilation only"],
+            answer: 1
+        },
+        {
+            en: "37. Division by zero produces:",
+            ur: "صفر کی تقسیم سے پیدا ہوتا ہے:",
+            options: ["Syntax error", "Runtime error", "Logical error", "Spelling error"],
+            answer: 1
+        },
+        {
+            en: "38. Using an undefined variable causes:",
+            ur: "غیر متعینہ ویری ایبل استعمال کا سبب:",
+            options: ["Syntax error", "Runtime error", "Logic error", "Memory error"],
+            answer: 1
+        },
+        {
+            en: "39. Logical errors are difficult because:",
+            ur: "منطقی غلطیاں مشکل ہیں کیونکہ:",
+            options: ["Program does not run", "Program crashes immediately", "Program runs but output is wrong", "Hardware fails"],
+            answer: 2
+        },
+        {
+            en: "40. A logical error is related to:",
+            ur: "منطقی غلطی اس سے متعلق ہے:",
+            options: ["Wrong thinking or logic", "Missing brackets", "Missing quotation marks", "Missing installation"],
+            answer: 0
+        },
+        {
+            en: "41. Which error does not show an error message?",
+            ur: "کس غلطی کا پیغام نہیں دکھاتی ہے؟",
+            options: ["Syntax error", "Runtime error", "Logical error", "Installation error"],
+            answer: 2
+        },
+        {
+            en: "42. Wrong formula for rectangle area is an example of:",
+            ur: "مستطیل کے رقبے کے لیے غلط فارمولا اس کی ایک مثال ہے:",
+            options: ["Syntax error", "Runtime error", "Logical error", "Hardware error"],
+            answer: 2
+        },
+        {
+            en: "43. VS Code highlights errors using:",
+            ur: "VS کوڈ غلطیوں کو نمایاں کرتا ہے:",
+            options: ["Green lines", "Blue lines", "Red lines", "Black lines"],
+            answer: 2
+        },
+        {
+            en: "44. Python is popular because of:",
+            ur: "Python مقبول ہے کیونکہ:",
+            options: ["Simple syntax", "Readability", "Powerful features", "All of these"],
+            answer: 3
+        },
+        {
+            en: "45. Which of the following is true about Python comments?",
+            ur: "Python تبصروں کے بارے میں درج ذیل میں سے کون سا درست ہے؟",
+            options: ["They execute with code", "They are ignored by interpreter", "They cause syntax errors", "They change output"],
+            answer: 1
         }
     ];
 
