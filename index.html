@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Networking Devices - MCQ Test (40 Questions)</title>
+    <title>Operating System MCQ Test (Pages 57-58)</title>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;600&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         * {
@@ -14,7 +14,7 @@
 
         body {
             font-family: 'Poppins', sans-serif;
-            background: linear-gradient(135deg, #042f2e 0%, #115e59 50%, #0d9488 100%);
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #2563eb 100%);
             min-height: 100vh;
             display: flex;
             justify-content: center;
@@ -35,7 +35,7 @@
         }
 
         .quiz-header {
-            background: #042f2e;
+            background: #0f172a;
             color: #fff;
             padding: 20px 25px;
             display: flex;
@@ -51,8 +51,8 @@
         }
 
         .badge {
-            background: #2dd4bf;
-            color: #042f2e;
+            background: #60a5fa;
+            color: #0f172a;
             padding: 6px 14px;
             border-radius: 20px;
             font-size: 0.85rem;
@@ -68,7 +68,7 @@
         .progress-bar {
             height: 100%;
             width: 0%;
-            background: linear-gradient(90deg, #14b8a6, #3b82f6);
+            background: linear-gradient(90deg, #2563eb, #10b981);
             transition: width 0.3s ease;
         }
 
@@ -127,8 +127,8 @@
         }
 
         .option-btn:hover:not(:disabled) {
-            border-color: #0d9488;
-            background: #f0fdfa;
+            border-color: #2563eb;
+            background: #eff6ff;
             transform: translateY(-1px);
         }
 
@@ -210,7 +210,7 @@
         }
 
         .btn-next {
-            background: #0d9488;
+            background: #2563eb;
             color: #fff;
             border: none;
             padding: 12px 26px;
@@ -223,7 +223,7 @@
         }
 
         .btn-next:hover {
-            background: #0f766e;
+            background: #1d4ed8;
         }
 
         /* Result Screen */
@@ -243,8 +243,8 @@
             width: 135px;
             height: 135px;
             border-radius: 50%;
-            background: #f0fdfa;
-            border: 6px solid #0d9488;
+            background: #eff6ff;
+            border: 6px solid #2563eb;
             display: flex;
             flex-direction: column;
             justify-content: center;
@@ -255,7 +255,7 @@
         .score-circle span {
             font-size: 1.8rem;
             font-weight: 700;
-            color: #0f766e;
+            color: #1d4ed8;
         }
 
         .score-circle small {
@@ -270,7 +270,7 @@
         }
 
         .btn-restart {
-            background: #2563eb;
+            background: #10b981;
             color: #fff;
             border: none;
             padding: 12px 28px;
@@ -282,7 +282,7 @@
         }
 
         .btn-restart:hover {
-            background: #1d4ed8;
+            background: #059669;
         }
 
         .review-section {
@@ -332,8 +332,8 @@
 
 <div class="quiz-container">
     <div class="quiz-header">
-        <h1>Networking Devices - MCQ Test</h1>
-        <div class="badge" id="questionCounter">Question 1 / 40</div>
+        <h1>Operating System - MCQ Test (17 Qs)</h1>
+        <div class="badge" id="questionCounter">Question 1 / 17</div>
     </div>
     <div class="progress-bar-container">
         <div class="progress-bar" id="progressBar"></div>
@@ -349,16 +349,16 @@
             <div class="feedback" id="feedbackBox"></div>
         </div>
         <div class="quiz-footer">
-            <span class="shuffle-note">🔀 40 Questions randomized every attempt</span>
+            <span class="shuffle-note">🔀 Questions are randomized every attempt</span>
             <button class="btn-next" id="nextBtn" onclick="nextQuestion()">Next Question &rarr;</button>
         </div>
     </div>
 
     <!-- Result Area -->
     <div class="result-screen" id="resultArea">
-        <h2>Networking Devices Test Completed!</h2>
+        <h2>Test Completed!</h2>
         <div class="score-circle">
-            <span id="scoreText">0/40</span>
+            <span id="scoreText">0/17</span>
             <small id="percentText">0%</small>
         </div>
         <p class="result-msg" id="resultMessage"></p>
@@ -370,243 +370,190 @@
 <script>
     const originalQuestions = [
         {
-            en: "1. A node in networking is:",
-            ur: "نیٹ ورک میں نوڈ کیا ہوتا ہے؟",
-            options: ["A cable", "A device connected to a network", "A router only", "Internet speed"],
+            en: "1. What is the main role of an operating system in a computer system?",
+            ur: "کمپیوٹر سسٹم میں آپریٹنگ سسٹم کا بنیادی کردار کیا ہے؟",
+            options: [
+                "To create hardware",
+                "To manage hardware and software resources",
+                "To design computer networks",
+                "To manufacture computer components"
+            ],
             answer: 1
         },
         {
-            en: "2. Which of the following is a node?",
-            ur: "درج ذیل میں سے کون سا نوڈ ہے؟",
-            options: ["Keyboard", "Printer", "Computer connected to a network", "Monitor only"],
+            en: "2. The operating system acts as a ______ between the user and computer hardware.",
+            ur: "آپریٹنگ سسٹم صارف اور کمپیوٹر ہارڈ ویئر کے درمیان ایک ______ کا کام کرتا ہے۔",
+            options: [
+                "Compiler",
+                "Translator",
+                "Interface",
+                "Database"
+            ],
             answer: 2
         },
         {
-            en: "3. Intermediate nodes include:",
-            ur: "انٹرمیڈیٹ نوڈز میں شامل ہوتے ہیں:",
-            options: ["Laptop and phone", "Printer only", "Switch and Router", "Mouse and keyboard"],
-            answer: 2
-        },
-        {
-            en: "4. A node must have:",
-            ur: "نوڈ میں لازمی ہوتا ہے:",
-            options: ["USB port", "Network interface", "Monitor", "Speaker"],
-            answer: 1
-        },
-        {
-            en: "5. NIC stands for:",
-            ur: "NIC کا مطلب ہے:",
-            options: ["Node Interface Cable", "Network Interface Card", "Network Internet Control", "New Internet Connection"],
-            answer: 1
-        },
-        {
-            en: "6. NIC is used for:",
-            ur: "NIC کس لیے استعمال ہوتا ہے؟",
-            options: ["Printing", "Gaming", "Connecting device to network", "Video editing"],
-            answer: 2
-        },
-        {
-            en: "7. NIC converts data into:",
-            ur: "NIC ڈیٹا کو تبدیل کرتا ہے:",
-            options: ["Images", "Sound", "Text only", "Network signals"],
+            en: "3. Which of the following is a function of an operating system?",
+            ur: "درج ذیل میں سے کون سا آپریٹنگ سسٹم کا فنکشن ہے؟",
+            options: [
+                "Memory management",
+                "Process management",
+                "File management",
+                "All of the above"
+            ],
             answer: 3
         },
         {
-            en: "8. NIC provides:",
-            ur: "NIC فراہم کرتا ہے:",
-            options: ["IP only", "MAC Address", "URL", "Website"],
+            en: "4. Memory management mainly deals with the management of:",
+            ur: "میموری مینجمنٹ بنیادی طور پر کس چیز کے انتظام سے متعلق ہے؟",
+            options: [
+                "CPU",
+                "RAM",
+                "Keyboard",
+                "Monitor"
+            ],
             answer: 1
         },
         {
-            en: "9. Wired NIC uses:",
-            ur: "وائرڈ NIC استعمال کرتا ہے:",
-            options: ["Wi-Fi", "Bluetooth", "RJ-45 port", "Infrared"],
+            en: "5. When a program is running on a computer, it is called a:",
+            ur: "جب کوئی پروگرام کمپیوٹر پر چل رہا ہو تو اسے کیا کہا جاتا ہے؟",
+            options: [
+                "File",
+                "Folder",
+                "Process",
+                "Document"
+            ],
             answer: 2
         },
         {
-            en: "10. Wireless NIC uses:",
-            ur: "وائرلیس NIC استعمال کرتا ہے:",
-            options: ["Radio signals (Wi-Fi)", "USB only", "Cable", "HDMI"],
+            en: "6. The operating system decides which process should use the CPU through:",
+            ur: "آپریٹنگ سسٹم یہ فیصلہ کرتا ہے کہ CPU کون سا پروسیس استعمال کرے گا، یہ عمل کہلاتا ہے:",
+            options: [
+                "Scheduling",
+                "Formatting",
+                "Editing",
+                "Copying"
+            ],
             answer: 0
         },
         {
-            en: "11. Modem stands for:",
-            ur: "موڈیم کا مطلب ہے:",
-            options: ["Modern Device", "Modulator-Demodulator", "Mobile Data Engine", "Main Data Modem"],
-            answer: 1
-        },
-        {
-            en: "12. Modem converts:",
-            ur: "موڈیم کیا تبدیل کرتا ہے؟",
-            options: ["Image to text", "Audio to video", "Digital to analog and vice versa", "File to folder"],
-            answer: 2
-        },
-        {
-            en: "13. Modulation means:",
-            ur: "موڈولیشن کا مطلب ہے:",
-            options: ["Downloading data", "Digital to analog conversion", "Uploading photos", "Formatting disk"],
-            answer: 1
-        },
-        {
-            en: "14. Demodulation means:",
-            ur: "ڈی موڈولیشن کا مطلب ہے:",
-            options: ["Deleting files", "Analog to digital conversion", "Copying data", "Printing data"],
-            answer: 1
-        },
-        {
-            en: "15. DSL modem uses:",
-            ur: "ڈی ایس ایل موڈیم استعمال کرتا ہے:",
-            options: ["Telephone lines", "Satellite", "Fiber cable", "Bluetooth"],
+            en: "7. Resource management in an operating system deals with:",
+            ur: "آپریٹنگ سسٹم میں ریسورس مینجمنٹ کس چیز سے متعلق ہے؟",
+            options: [
+                "Managing system hardware resources",
+                "Writing programs",
+                "Installing games",
+                "Designing software"
+            ],
             answer: 0
         },
         {
-            en: "16. Hub works at:",
-            ur: "ہب کام کرتا ہے:",
-            options: ["Network Layer", "Physical Layer", "Data Link Layer", "Application Layer"],
-            answer: 1
-        },
-        {
-            en: "17. Hub sends data to:",
-            ur: "ہب ڈیٹا بھیجتا ہے:",
-            options: ["One device only", "Router only", "All connected devices", "Internet only"],
-            answer: 2
-        },
-        {
-            en: "18. Hub is considered:",
-            ur: "ہب سمجھا جاتا ہے:",
-            options: ["Intelligent device", "Smart switch", "Router", "Non-intelligent device"],
-            answer: 3
-        },
-        {
-            en: "19. Active hub does what?",
-            ur: "ایکٹو ہب کیا کرتا ہے؟",
-            options: ["Stops signals", "Deletes data", "Amplifies signals", "Encrypts data"],
-            answer: 2
-        },
-        {
-            en: "20. Switch works at:",
-            ur: "سوئچ کام کرتا ہے:",
-            options: ["Data Link Layer", "Application Layer", "Physical Layer", "Session Layer"],
+            en: "8. Organizing and controlling files stored on storage devices is called:",
+            ur: "اسٹوریج ڈیوائسز میں محفوظ فائلوں کو منظم اور کنٹرول کرنا کہلاتا ہے:",
+            options: [
+                "File management",
+                "Process management",
+                "Resource allocation",
+                "System compilation"
+            ],
             answer: 0
         },
         {
-            en: "21. Switch sends data to:",
-            ur: "سوئچ ڈیٹا بھیجتا ہے:",
-            options: ["All devices", "Random devices", "Specific destination device", "No device"],
-            answer: 2
-        },
-        {
-            en: "22. Switch stores:",
-            ur: "سوئچ سٹور کرتا ہے:",
-            options: ["IP addresses", "URLs", "Emails", "MAC Address table"],
-            answer: 3
-        },
-        {
-            en: "23. Switch improves:",
-            ur: "سوئچ بہتر بناتا ہے:",
-            options: ["Power usage", "Internet cost", "Network speed and efficiency", "Screen size"],
-            answer: 2
-        },
-        {
-            en: "24. Access Point is used for:",
-            ur: "ایکسس پوائنٹ استعمال ہوتا ہے:",
-            options: ["Printing", "Gaming", "Connecting Wi-Fi devices to wired network", "Charging devices"],
-            answer: 2
-        },
-        {
-            en: "25. Access Point creates:",
-            ur: "ایکسس پوائنٹ بناتا ہے:",
-            options: ["Cable network", "Bluetooth network", "Wi-Fi hotspot", "USB network"],
-            answer: 2
-        },
-        {
-            en: "26. Wireless modem is a combination of:",
-            ur: "وائرلیس موڈیم ایک مجموعہ ہے:",
-            options: ["Hub and switch", "Modem and wireless router", "Router and cable", "Switch and printer"],
-            answer: 1
-        },
-        {
-            en: "27. USB wireless adapter is used for:",
-            ur: "یو ایس بی وائرلیس اڈاپٹر استعمال ہوتا ہے:",
-            options: ["Charging phone", "Printing", "Adding Wi-Fi to computer", "Increasing RAM"],
-            answer: 2
-        },
-        {
-            en: "28. Router connects:",
-            ur: "راؤٹر کنیکٹ کرتا ہے:",
-            options: ["Same network only", "Printer to monitor", "Two or more different networks", "Keyboard to CPU"],
-            answer: 2
-        },
-        {
-            en: "29. Router works at:",
-            ur: "راؤٹر کام کرتا ہے:",
-            options: ["Physical Layer", "Application Layer", "Data Link Layer", "Network Layer"],
-            answer: 3
-        },
-        {
-            en: "30. Router uses:",
-            ur: "راؤٹر استعمال کرتا ہے:",
-            options: ["MAC address", "DNS only", "IP addresses", "Bluetooth"],
-            answer: 2
-        },
-        {
-            en: "31. Router performs:",
-            ur: "راؤٹر انجام دیتا ہے:",
-            options: ["Printing", "Gaming", "NAT (Network Address Translation)", "Scanning"],
-            answer: 2
-        },
-        {
-            en: "32. Router disadvantage is:",
-            ur: "راؤٹر کا نقصان ہے:",
-            options: ["Complex and expensive", "Fast", "Cheap", "No security"],
+            en: "9. Which of the following helps protect a computer system from unauthorized access?",
+            ur: "درج ذیل میں سے کون کمپیوٹر سسٹم کو غیر مجاز رسائی سے محفوظ رکھتا ہے؟",
+            options: [
+                "Security",
+                "Resource allocation",
+                "File editing",
+                "Process scheduling"
+            ],
             answer: 0
         },
         {
-            en: "33. Switch advantage is:",
-            ur: "سوئچ کا فائدہ ہے:",
-            options: ["Slow speed", "High noise", "High performance and speed", "No security"],
-            answer: 2
-        },
-        {
-            en: "34. Switch disadvantage is:",
-            ur: "سوئچ کا نقصان ہے:",
-            options: ["Cannot connect different networks", "No function", "Free device", "No power"],
-            answer: 0
-        },
-        {
-            en: "35. Hub disadvantage is:",
-            ur: "ہب کا نقصان ہے:",
-            options: ["Secure", "High collisions and traffic", "Fast", "Intelligent"],
+            en: "10. A situation where two or more processes wait for each other to release resources is called:",
+            ur: "وہ صورتحال جب دو یا زیادہ پروسیس ایک دوسرے کے وسائل چھوڑنے کا انتظار کر رہے ہوں کہلاتی ہے:",
+            options: [
+                "Conflict",
+                "Deadlock",
+                "Overload",
+                "Shutdown"
+            ],
             answer: 1
         },
         {
-            en: "36. Hub creates:",
-            ur: "ہب بناتا ہے:",
-            options: ["Multiple collision domains", "No network", "Single collision domain", "Internet"],
+            en: "11. Deadlock prevention ensures that:",
+            ur: "ڈیڈ لاک کی روک تھام اس بات کو یقینی بناتی ہے کہ:",
+            options: [
+                "Programs stop running",
+                "Resources are blocked permanently",
+                "Processes do not wait indefinitely for resources",
+                "Hardware is removed"
+            ],
             answer: 2
         },
         {
-            en: "37. Router is used to connect:",
-            ur: "راؤٹر استعمال ہوتا ہے:",
-            options: ["USB devices", "LAN to WAN", "Printer to scanner", "Keyboard to mouse"],
+            en: "12. The user interface helps users to:",
+            ur: "یوزر انٹرفیس صارفین کو کیا کرنے میں مدد دیتا ہے؟",
+            options: [
+                "Design hardware",
+                "Communicate with the computer",
+                "Build applications",
+                "Repair computers"
+            ],
             answer: 1
         },
         {
-            en: "38. Switch in WAN context is used for:",
-            ur: "WAN میں سوئچ استعمال ہوتا ہے:",
-            options: ["Low speed networks", "Home use only", "High-performance enterprise networks", "Bluetooth"],
+            en: "13. The early type of user interface where commands were typed is called:",
+            ur: "ابتدائی قسم کا یوزر انٹرفیس جس میں کمانڈز ٹائپ کی جاتی تھیں کہلاتا ہے:",
+            options: [
+                "GUI",
+                "CLI",
+                "API",
+                "UIX"
+            ],
+            answer: 1
+        },
+        {
+            en: "14. GUI stands for:",
+            ur: "GUI کا مکمل نام کیا ہے؟",
+            options: [
+                "General User Interface",
+                "Graphical User Interface",
+                "Global User Interface",
+                "Graphic Utility Interface"
+            ],
+            answer: 1
+        },
+        {
+            en: "15. Icons, windows, and menus are elements of:",
+            ur: "آئیکنز، ونڈوز اور مینیوز کس کے عناصر ہیں؟",
+            options: [
+                "CLI",
+                "GUI",
+                "Hardware",
+                "Compiler"
+            ],
+            answer: 1
+        },
+        {
+            en: "16. Touch-based interfaces are commonly used in:",
+            ur: "ٹچ بیسڈ انٹرفیس زیادہ تر کہاں استعمال ہوتے ہیں؟",
+            options: [
+                "Desktop computers",
+                "Servers",
+                "Smartphones and tablets",
+                "Printers"
+            ],
             answer: 2
         },
         {
-            en: "39. Switch supports:",
-            ur: "سوئچ سپورٹ کرتا ہے:",
-            options: ["Half-duplex only", "No communication", "Full-duplex communication", "Offline mode"],
-            answer: 2
-        },
-        {
-            en: "40. Access point is mainly used to:",
-            ur: "ایکسس پوائنٹ کا بنیادی کام ہے:",
-            options: ["Extend Wi-Fi coverage", "Print documents", "Increase RAM", "Delete viruses"],
+            en: "17. An example of an operating system that provides a graphical user interface is Microsoft Windows.",
+            ur: "گرافیکل یوزر انٹرفیس فراہم کرنے والے آپریٹنگ سسٹم کی مثال ہے:",
+            options: [
+                "Microsoft Windows",
+                "Printer Driver",
+                "Antivirus",
+                "Spreadsheet"
+            ],
             answer: 0
         }
     ];
