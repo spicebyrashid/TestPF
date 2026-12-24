@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Wired & Wireless Media - MCQ Test (30 Questions)</title>
+    <title>OS Process & Thread - MCQ Test (12 Questions)</title>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;600&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         * {
@@ -14,7 +14,7 @@
 
         body {
             font-family: 'Poppins', sans-serif;
-            background: linear-gradient(135deg, #1e293b 0%, #334155 50%, #0f766e 100%);
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #4f46e5 100%);
             min-height: 100vh;
             display: flex;
             justify-content: center;
@@ -51,7 +51,7 @@
         }
 
         .badge {
-            background: #2dd4bf;
+            background: #818cf8;
             color: #0f172a;
             padding: 6px 14px;
             border-radius: 20px;
@@ -68,7 +68,7 @@
         .progress-bar {
             height: 100%;
             width: 0%;
-            background: linear-gradient(90deg, #14b8a6, #f59e0b);
+            background: linear-gradient(90deg, #4f46e5, #10b981);
             transition: width 0.3s ease;
         }
 
@@ -127,8 +127,8 @@
         }
 
         .option-btn:hover:not(:disabled) {
-            border-color: #0d9488;
-            background: #f0fdfa;
+            border-color: #4f46e5;
+            background: #eef2ff;
             transform: translateY(-1px);
         }
 
@@ -210,7 +210,7 @@
         }
 
         .btn-next {
-            background: #0d9488;
+            background: #4f46e5;
             color: #fff;
             border: none;
             padding: 12px 26px;
@@ -223,7 +223,7 @@
         }
 
         .btn-next:hover {
-            background: #0f766e;
+            background: #4338ca;
         }
 
         /* Result Screen */
@@ -243,8 +243,8 @@
             width: 135px;
             height: 135px;
             border-radius: 50%;
-            background: #f0fdfa;
-            border: 6px solid #0d9488;
+            background: #eef2ff;
+            border: 6px solid #4f46e5;
             display: flex;
             flex-direction: column;
             justify-content: center;
@@ -255,7 +255,7 @@
         .score-circle span {
             font-size: 1.8rem;
             font-weight: 700;
-            color: #0f766e;
+            color: #4338ca;
         }
 
         .score-circle small {
@@ -270,7 +270,7 @@
         }
 
         .btn-restart {
-            background: #f59e0b;
+            background: #10b981;
             color: #fff;
             border: none;
             padding: 12px 28px;
@@ -282,7 +282,7 @@
         }
 
         .btn-restart:hover {
-            background: #d97706;
+            background: #059669;
         }
 
         .review-section {
@@ -332,8 +332,8 @@
 
 <div class="quiz-container">
     <div class="quiz-header">
-        <h1>Wired & Wireless Media - MCQ Test</h1>
-        <div class="badge" id="questionCounter">Question 1 / 30</div>
+        <h1>OS Process & Thread - MCQ Test</h1>
+        <div class="badge" id="questionCounter">Question 1 / 12</div>
     </div>
     <div class="progress-bar-container">
         <div class="progress-bar" id="progressBar"></div>
@@ -349,7 +349,7 @@
             <div class="feedback" id="feedbackBox"></div>
         </div>
         <div class="quiz-footer">
-            <span class="shuffle-note">🔀 30 Questions randomized every attempt</span>
+            <span class="shuffle-note">🔀 12 Questions randomized every attempt</span>
             <button class="btn-next" id="nextBtn" onclick="nextQuestion()">Next Question &rarr;</button>
         </div>
     </div>
@@ -358,7 +358,7 @@
     <div class="result-screen" id="resultArea">
         <h2>Test Completed!</h2>
         <div class="score-circle">
-            <span id="scoreText">0/30</span>
+            <span id="scoreText">0/12</span>
             <small id="percentText">0%</small>
         </div>
         <p class="result-msg" id="resultMessage"></p>
@@ -370,184 +370,136 @@
 <script>
     const originalQuestions = [
         {
-            en: "1. Wired media is also known as:",
-            ur: "وائرڈ میڈیا کو کس نام سے بھی جانا جاتا ہے؟",
-            options: ["Unguided media", "Wireless media", "Guided media", "Satellite media"],
-            answer: 2
-        },
-        {
-            en: "2. Wired media uses:",
-            ur: "وائرڈ میڈیا استعمال کرتا ہے:",
-            options: ["Radio waves", "Physical cables", "Light only", "Air signals"],
+            en: "1. When a program is executed by the computer, it becomes a:",
+            ur: "جب کوئی پروگرام کمپیوٹر میں چلایا جاتا ہے تو وہ کیا بن جاتا ہے؟",
+            options: [
+                "File",
+                "Process",
+                "Folder",
+                "Application package"
+            ],
             answer: 1
         },
         {
-            en: "3. Which is a type of wired media?",
-            ur: "درج ذیل میں سے کون سا وائرڈ میڈیا کی ایک قسم ہے؟",
-            options: ["Wi-Fi", "Bluetooth", "Coaxial cable", "Microwave"],
-            answer: 2
-        },
-        {
-            en: "4. Coaxial cable has how many main layers?",
-            ur: "کوآکسیل کیبل میں کتنی مرکزی تہیں ہوتی ہیں؟",
-            options: ["2", "3", "4", "5"],
+            en: "2. A process can be defined as:",
+            ur: "پراسیس کی تعریف کیا ہے؟",
+            options: [
+                "A program stored on a disk",
+                "A program that is currently in execution",
+                "A hardware component",
+                "A type of memory"
+            ],
             answer: 1
         },
         {
-            en: "5. Coaxial cable is protected by:",
-            ur: "کوآکسیل کیبل کس چیز سے محفوظ ہوتی ہے؟",
-            options: ["Metal shield", "Plastic wire", "Glass fiber", "Rubber tube"],
-            answer: 0
-        },
-        {
-            en: "6. 10Base2 uses which type of cable?",
-            ur: "10Base2 کس قسم کی کیبل استعمال کرتا ہے؟",
-            options: ["Thick coaxial", "Fiber optic", "Thin coaxial", "Twisted pair"],
-            answer: 2
-        },
-        {
-            en: "7. Maximum speed of 10Base2 is:",
-            ur: "10Base2 کی زیادہ سے زیادہ رفتار کیا ہے؟",
-            options: ["1 Mbps", "10 Mbps", "100 Gbps", "50 Mbps"],
-            answer: 0
-        },
-        {
-            en: "8. Maximum segment length of 10Base2 is:",
-            ur: "10Base2 کی زیادہ سے زیادہ لمبائی کتنی ہے؟",
-            options: ["100 m", "185 m", "500 m", "1000 m"],
-            answer: 1
-        },
-        {
-            en: "9. 10Base5 uses:",
-            ur: "10Base5 استعمال کرتا ہے:",
-            options: ["Thin coaxial", "Thick coaxial", "Fiber optic", "UTP"],
-            answer: 1
-        },
-        {
-            en: "10. Maximum segment length of 10Base5 is:",
-            ur: "10Base5 کی زیادہ سے زیادہ لمبائی کتنی ہے؟",
-            options: ["185 m", "100 m", "200 m", "500 m"],
+            en: "3. Which of the following resources is managed by the operating system for processes?",
+            ur: "درج ذیل میں سے کون سا وسیلہ آپریٹنگ سسٹم پراسیس کے لیے منظم کرتا ہے؟",
+            options: [
+                "CPU time",
+                "Memory",
+                "Input/output devices",
+                "All of the above"
+            ],
             answer: 3
         },
         {
-            en: "11. 10Base5 uses a device called:",
-            ur: "10Base5 ایک ڈیوائس استعمال کرتا ہے جو کہلاتا ہے:",
-            options: ["Router", "Switch", "Transceiver", "Modem"],
+            en: "4. How many states are included in the common process state model discussed in the text?",
+            ur: "متن میں بیان کردہ عام پراسس اسٹیٹ ماڈل میں کتنی حالتیں شامل ہیں؟",
+            options: [
+                "Three",
+                "Four",
+                "Five",
+                "Six"
+            ],
             answer: 2
         },
         {
-            en: "12. BNC stands for:",
-            ur: "BNC کا مطلب ہے:",
-            options: ["Basic Network Cable", "Bayonet Neill–Concelman", "Binary Node Connector", "Broadband Network Control"],
+            en: "5. In which state does a process wait for CPU allocation?",
+            ur: "کس حالت میں پراسس CPU کے استعمال کے لیے انتظار کرتا ہے؟",
+            options: [
+                "New",
+                "Ready",
+                "Running",
+                "Terminated"
+            ],
             answer: 1
         },
         {
-            en: "13. BNC connector is used in:",
-            ur: "BNC کنیکٹر استعمال ہوتا ہے:",
-            options: ["10Base2 networks", "Fiber networks", "Wi-Fi", "Bluetooth"],
+            en: "6. When the CPU is actively executing the instructions of a process, the process is in the:",
+            ur: "جب CPU کسی پراسس کی ہدایات کو فعال طور پر چلا رہا ہو تو پراسس کس حالت میں ہوتا ہے؟",
+            options: [
+                "Waiting state",
+                "Running state",
+                "New state",
+                "Terminated state"
+            ],
+            answer: 1
+        },
+        {
+            en: "7. A process enters the waiting or blocked state when it:",
+            ur: "پراسس ویٹنگ یا بلاکڈ اسٹیٹ میں کب جاتا ہے؟",
+            options: [
+                "Completes execution",
+                "Requires input/output operations",
+                "Is removed from memory",
+                "Is deleted by the user"
+            ],
+            answer: 1
+        },
+        {
+            en: "8. Which component stores temporary data such as function calls and return addresses?",
+            ur: "کون سا حصہ عارضی ڈیٹا جیسے فنکشن کالز اور ریٹرن ایڈریسز کو محفوظ کرتا ہے؟",
+            options: [
+                "Heap",
+                "Stack",
+                "Program Code",
+                "Process ID"
+            ],
+            answer: 1
+        },
+        {
+            en: "9. The memory area used for dynamic memory allocation in a process is called:",
+            ur: "پراسس میں ڈائنامک میموری الیکیشن کے لیے استعمال ہونے والا میموری ایریا کیا کہلاتا ہے؟",
+            options: [
+                "Stack",
+                "Heap",
+                "Program Counter",
+                "Register"
+            ],
+            answer: 1
+        },
+        {
+            en: "10. The data structure used by the operating system to manage processes is called:",
+            ur: "آپریٹنگ سسٹم پراسس کو منظم کرنے کے لیے کس ڈیٹا اسٹرکچر کو استعمال کرتا ہے؟",
+            options: [
+                "File Allocation Table",
+                "Process Control Block",
+                "Data Block",
+                "Instruction Set"
+            ],
+            answer: 1
+        },
+        {
+            en: "11. Which component of PCB uniquely identifies a process?",
+            ur: "PCB کا کون سا حصہ کسی پراسس کی منفرد شناخت فراہم کرتا ہے؟",
+            options: [
+                "Process ID (PID)",
+                "Program Counter",
+                "CPU Register",
+                "Heap"
+            ],
             answer: 0
         },
         {
-            en: "14. Twisted pair cable reduces:",
-            ur: "ٹویسٹڈ پیئر کیبل کس چیز کو کم کرتی ہے؟",
-            options: ["Speed", "Interference", "Cost", "Distance"],
+            en: "12. A thread is defined as:",
+            ur: "تھریڈ کی تعریف کیا ہے؟",
+            options: [
+                "A complete operating system",
+                "The smallest unit of execution within a process",
+                "A type of memory device",
+                "A storage file"
+            ],
             answer: 1
-        },
-        {
-            en: "15. UTP stands for:",
-            ur: "UTP کا مطلب ہے:",
-            options: ["Universal Twisted Pair", "Unified Transfer Pair", "Ultra Transmission Protocol", "Unshielded Twisted Pair"],
-            answer: 3
-        },
-        {
-            en: "16. STP has:",
-            ur: "STP میں ہوتا ہے:",
-            options: ["No insulation", "Metal shielding", "No wires", "Optical fibers"],
-            answer: 1
-        },
-        {
-            en: "17. Fiber optic cable transmits data using:",
-            ur: "فائبر آپٹک کیبل ڈیٹا منتقل کرتی ہے:",
-            options: ["Light", "Electricity", "Heat", "Sound"],
-            answer: 0
-        },
-        {
-            en: "18. Single Mode Fiber uses:",
-            ur: "سنگل موڈ فائبر استعمال کرتا ہے:",
-            options: ["LED light", "Laser light", "Sunlight", "Infrared only"],
-            answer: 1
-        },
-        {
-            en: "19. Multi Mode Fiber is best for:",
-            ur: "ملٹی موڈ فائبر بہترین ہے:",
-            options: ["Long distance", "Radio broadcasting", "Satellite use", "Short distance"],
-            answer: 3
-        },
-        {
-            en: "20. Twisted pair cable is mainly used in:",
-            ur: "ٹویسٹڈ پیئر کیبل زیادہ تر استعمال ہوتی ہے:",
-            options: ["LAN networks", "Satellite systems", "Radio stations", "TV towers"],
-            answer: 0
-        },
-        {
-            en: "21. UTP cable contains how many wires?",
-            ur: "UTP کیبل میں کتنی تاریں ہوتی ہیں؟",
-            options: ["4", "6", "8", "10"],
-            answer: 2
-        },
-        {
-            en: "22. Maximum distance for UTP is:",
-            ur: "UTP کی زیادہ سے زیادہ دوری کتنی ہے؟",
-            options: ["50 m", "100 m", "200 m", "500 m"],
-            answer: 1
-        },
-        {
-            en: "23. RJ-45 connector has:",
-            ur: "RJ-45 کنیکٹر میں کتنی پنیں ہوتی ہیں؟",
-            options: ["8 pins", "6 pins", "10 pins", "12 pins"],
-            answer: 0
-        },
-        {
-            en: "24. RJ-45 is mainly used for:",
-            ur: "RJ-45 زیادہ تر استعمال ہوتا ہے:",
-            options: ["Telephone", "Ethernet networks", "Satellite", "Radio"],
-            answer: 1
-        },
-        {
-            en: "25. STP is more secure than UTP because of:",
-            ur: "STP، UTP سے زیادہ محفوظ کیوں ہے؟",
-            options: ["Plastic coating", "Fiber core", "Thin wires", "Metal shielding"],
-            answer: 3
-        },
-        {
-            en: "26. Fiber optic cable is made of:",
-            ur: "فائبر آپٹک کیبل بنی ہوتی ہے:",
-            options: ["Copper", "Aluminum", "Glass or plastic", "Steel"],
-            answer: 2
-        },
-        {
-            en: "27. Wi-Fi uses:",
-            ur: "وائی فائی استعمال کرتا ہے:",
-            options: ["Radio waves", "Sound waves", "Light waves", "Electrical pulses"],
-            answer: 0
-        },
-        {
-            en: "28. Bluetooth range is approximately:",
-            ur: "بلوٹوتھ کی حد تقریباً ہے:",
-            options: ["5 m", "100 m", "50 m", "10 m"],
-            answer: 3
-        },
-        {
-            en: "29. Wireless Access Point is also called:",
-            ur: "وائرلیس ایکسس پوائنٹ کو کبھی کہا جاتا ہے:",
-            options: ["Switch only", "Router or hub", "Fiber node", "Cable modem only"],
-            answer: 1
-        },
-        {
-            en: "30. Main disadvantage of wireless LAN is:",
-            ur: "وائرلیس LAN کا بنیادی نقصان ہے:",
-            options: ["Less secure", "Too fast", "Too cheap", "No interference"],
-            answer: 0
         }
     ];
 
